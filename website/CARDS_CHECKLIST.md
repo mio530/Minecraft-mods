@@ -23,7 +23,7 @@ DE = faithful translation (numbers, durations and conditions kept).
 | Haste | ✅ | unchanged |
 
 Flags:
-- ⚠️ **Slot-3 card** (item name still "Placeholder", title "Arcane Amplifier", passive "Empowered Gear") is **not on the site**: it has no final name, no artwork and no recipe on the site.
-- ⚠️ Ares (lore: resistance, code: Speed) and Gravity (lore: slows, code: pulls down) are open audit items. The site shows the lore exactly as it is in the jar.
+- Slot-3 card "Placeholder" is being dropped (to be replaced later by a Dragon Egg card upgrade). It was never on the site. In the plugin it still has to be removed in the source.
+- Ares and Gravity were checked against the v1.6.11 bytecode, and the lore matches. Bloodrage gives Strength II + Resistance I for 6s. The Gravity passive gives Slowness I (3s) to enemies within 6 blocks every 2s.
 - Cooldowns, rarities and categories are not shown: the plugin has no rarities or categories, and cooldowns come from the server config.
 - The site describes v1.6.11. Live still runs an older version until you deploy it.
