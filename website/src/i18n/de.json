@@ -295,9 +295,9 @@
         "Elektrische Präsenz",
         "10 % Chance, bei einem Nahkampftreffer einen Blitz auf das Ziel herabzurufen (2 Herzen).",
         "Göttersturm",
-        "Beschwört einen Sturm um dich herum (400 Blöcke) für 20 s; solange er tobt, ruft jeder deiner Treffer einen Blitz herab (0,5 Herz).",
+        "10 s lang rufen deine Treffer Blitze herab – höchstens ein Blitz alle 0,5 s – für 0,25 Herz, der Rüstung ignoriert. Ändert das Wetter nicht.",
         "Zeus' Feuerball",
-        "Schleudert einen Feuerball; seine Explosion trifft Gegner in der Nähe mit bis zu 3,5 Herzen. Beschädigt keine Blöcke."
+        "Schleudert einen Feuerball; seine Explosion trifft Gegner in der Nähe pauschal mit 1,5 Herzen und ignoriert Rüstung. Beschädigt keine Blöcke."
       ],
       "Poseidon": [
         "Herrscher der Meere",
@@ -309,13 +309,13 @@
         "Schicke eine riesige Welle ~20 Blöcke nach vorne, die Gegner zurückstößt (2 Herzen)."
       ],
       "Hades": [
-        "Herr der Seelen",
-        "Seelensammler",
-        "Jeder Kill erhöht deine maximale Gesundheit.",
-        "Seelenriss",
-        "Entreißt einem Ziel Leben und heilt dich.",
-        "Höllensturz",
-        "Zieht einen Gegner nach unten und hält ihn fest."
+        "Herr der Toten",
+        "Schreckenspräsenz",
+        "Gegner in deiner Nähe werden regelmäßig geschwächt.",
+        "Seelenketten",
+        "Zieht den Gegner, den du ansiehst (bis zu 28 Blöcke), direkt zu dir heran und fixiert ihn an Ort und Stelle (1 Herz).",
+        "Ernte",
+        "Ein rüstungsdurchdringender Schlag, der das Ziel zurückstößt – umso tödlicher, je weniger Leben es hat (bis zu 3,5 Herzen)."
       ],
       "Ares": [
         "Gott des Krieges",
@@ -347,7 +347,7 @@
       "Wither": [
         "Bote des Verfalls",
         "Verdorrende Aura",
-        "Dauerhaft +13 Herzen.",
+        "Dauerhaft +5 Herzen.",
         "Wither-Schädel",
         "Feuert einen Schädel, der Ausdörrung verursacht.",
         "Wither-Explosion",
@@ -365,11 +365,11 @@
       "Hermes": [
         "Gott der Geschwindigkeit",
         "Flinker Läufer",
-        "Dauerhaft Schnelligkeit I.",
+        "Dauerhaft Schnelligkeit I und kein Fallschaden.",
         "Blitzsprint",
-        "Sprintet in deine Blickrichtung.",
+        "Sprintet weit in die Richtung, in die du schaust.",
         "Göttertempo",
-        "Ein gewaltiger Geschwindigkeitsschub."
+        "Ein gewaltiger Geschwindigkeitsschub für 5 s."
       ],
       "Health": [
         "Göttliche Lebenskraft",
@@ -394,16 +394,16 @@
         "Zeitgespür",
         "Schnelligkeit und schnelleres Kampftiming.",
         "Zeitlupe",
-        "Verlangsamt alle Gegner in der Nähe.",
+        "6 s lang folgt dir eine Kugel mit 5 Blöcken Radius; alles darin bewegt sich mit einem Viertel seiner Geschwindigkeit.",
         "Zeitstopp",
-        "Friert Gegner in der Nähe kurz ein."
+        "Friert Spieler in einer Kugel mit 5 Blöcken Radius um deinen Standort für 2 s ein. Mobs werden nicht eingefroren."
       ],
       "Glitch": [
         "Realitätsbrecher",
         "Instabile Realität",
         "Jeder 4. Treffer verzerrt das Ziel mit einer zufälligen Störung (Langsamkeit, Schweben, Übelkeit oder ein kurzer Teleport).",
         "Glitch-Dash",
-        "Teleportiere dich 12 Blöcke in Blickrichtung; Gegner im Umkreis von 4 Blöcken um deinen Landepunkt werden geblendet und verlangsamt.",
+        "Teleportiere dich bis zu 12 Blöcke in Blickrichtung (stoppt vor Wänden); Gegner im Umkreis von 4 Blöcken um deinen Landepunkt werden geblendet und verlangsamt.",
         "Systemabsturz",
         "Entfessle ~6 s lang ein Glitch-Feld um dich; Gegner in der Nähe erleiden zufällige Effekte (bis zu 1 Herz)."
       ],

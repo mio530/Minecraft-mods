@@ -1,23 +1,29 @@
 # Card integration checklist (website)
 
-Source of truth: `RyzeCardLore.java` in Cards **v1.6.4-merge** (built 2026-12-01, SHA `76f1b3ff…`, **not live**; live is v1.4.1).
-Text = exact English `c(...)` lore strings (no rewording). German = faithful translation.
+Source of truth: `eu/ryzesmp/lore/RyzeCardLore.class` read directly from **Cards.jar v1.6.11-merge**
+(built 2026-12-06, SHA-256 `a9d7a17b…f43d3`, running on the "Ryze testing" server; **not live**).
+EN = the exact lore strings from the jar (checked automatically: all 14 cards are identical).
+DE = faithful translation (numbers, durations and conditions kept).
 
-| Card | Status | Source |
+| Card | Website status | Changes vs. the old site text (v1.4.1) |
 |---|---|---|
-| Zeus | ✅ updated (passive, God Storm, Zeus's Fireball) | Lore read v1.6.0 + God Storm edit v1.6.2/1.6.3 |
-| Poseidon | ✅ updated (Trident Rush, Tidal Wave; passive "Permanent Dolphin's Grace.") | Lore edit v1.6.0 |
-| Glitch | ✅ updated (Unstable Reality, Glitch Dash, System Crash) | Lore edit v1.5.x |
-| Chronos | ✅ updated (Temporal Rewind, Time Lock) | Lore edit v1.6.1 |
-| Warden | ✅ updated (Sonic Boom "armour (3 hearts)") | Lore edit v1.6.4 |
-| Hades | ✅ unchanged, matches lore read (v1.6.0) | RyzeCardLore line 266 |
-| Ares, Gojo, Hermes, Health, Gravity, Time, Haste | ✅ unchanged (no lore edits found after v1.4.1) | live-site text = v1.4.1 lore |
-| Wither | ⚠️ FLAG: code changed 16→10 health points (5 hearts) in v1.4.6, but no lore edit found. Site still shows exact lore "Permanent +13 hearts." | needs the current `c("wither", …)` line |
-| Ares | ⚠️ FLAG (audit): lore says "extra damage and resistance", code gives Speed | open audit item |
-| Gravity | ⚠️ FLAG (audit): lore says "Slows enemies", code pulls down | open audit item |
-| Slot-3 "Placeholder" | ⚠️ not added: inert, no name/recipe yet | — |
+| Zeus | ✅ | Passive, God Storm (10s, 0.25 heart, max 1 bolt / 0.5s), Zeus's Fireball (flat 1.5 hearts) |
+| Poseidon | ✅ | Trident Rush, Tidal Wave, passive text |
+| Hades | ✅ | Fully reworked: Lord of the Dead, Dread Presence, Soul Chains, Reap |
+| Ares | ✅ | unchanged |
+| Gojo | ✅ | unchanged |
+| Warden | ✅ | Sonic Boom "(3 hearts)" |
+| Wither | ✅ | Passive "Permanent +5 hearts." |
+| Chronos | ✅ | Temporal Rewind, Time Lock |
+| Hermes | ✅ | Passive (no fall damage), Swift Dash, Godspeed 5s |
+| Health | ✅ | unchanged |
+| Gravity | ✅ | unchanged |
+| Time | ✅ | Time Slow (6s, 5-block sphere), Time Stop (2s, players only) |
+| Glitch | ✅ | Fully reworked; Glitch Dash "up to 12 blocks (stops in front of walls)" |
+| Haste | ✅ | unchanged |
 
-Other flags:
-- Work by the other Claude account after 2026-12-01 evening is not visible here.
-- HUD short names (RyzeHud.NAMES) differ slightly from lore names (e.g. "Fireball", "Rewind", "Crash"); the site uses the lore names.
-- Cooldowns are not shown: they come from the server `config.yml` and are not confirmed for live.
+Flags:
+- ⚠️ **Slot-3 card** (item name still "Placeholder", title "Arcane Amplifier", passive "Empowered Gear") is **not on the site**: it has no final name, no artwork and no recipe on the site.
+- ⚠️ Ares (lore: resistance, code: Speed) and Gravity (lore: slows, code: pulls down) are open audit items. The site shows the lore exactly as it is in the jar.
+- Cooldowns, rarities and categories are not shown: the plugin has no rarities or categories, and cooldowns come from the server config.
+- The site describes v1.6.11. Live still runs an older version until you deploy it.

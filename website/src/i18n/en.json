@@ -295,9 +295,9 @@
         "Electric Presence",
         "10% chance on a melee hit to call lightning onto the target (2 hearts).",
         "God Storm",
-        "Summons a storm around you (400 blocks) for 20s; while it rages, each of your hits calls lightning (0.5 heart).",
+        "For 10s your hits call down lightning - at most one bolt every 0.5s - for 0.25 heart that ignores armour. Changes no weather.",
         "Zeus's Fireball",
-        "Launches a fireball; its blast strikes nearby foes for up to 3.5 hearts. Harms no blocks."
+        "Launches a fireball; its blast hits nearby foes for a flat 1.5 hearts, ignoring armour. Harms no blocks."
       ],
       "Poseidon": [
         "Ruler of the Seas",
@@ -309,13 +309,13 @@
         "Send a huge wave ~20 blocks forward that knocks enemies back (2 hearts)."
       ],
       "Hades": [
-        "Lord of Souls",
-        "Soul Collector",
-        "Each kill raises your max health.",
-        "Soul Rip",
-        "Tears life from a target and heals you.",
-        "Drag to Hell",
-        "Pulls an enemy down and roots them."
+        "Lord of the Dead",
+        "Dread Presence",
+        "Enemies near you are periodically weakened.",
+        "Soul Chains",
+        "Drags the enemy you look at (up to 28 blocks) right up to you and roots them in place (1 heart).",
+        "Reap",
+        "An armour-piercing strike that knocks the target back, far deadlier the lower its health (up to 3.5 hearts)."
       ],
       "Ares": [
         "God of War",
@@ -347,7 +347,7 @@
       "Wither": [
         "Harbinger of Decay",
         "Withering Aura",
-        "Permanent +13 hearts.",
+        "Permanent +5 hearts.",
         "Wither Skull",
         "Launches a skull that inflicts Wither.",
         "Wither Explosion",
@@ -365,11 +365,11 @@
       "Hermes": [
         "God of Speed",
         "Agile Runner",
-        "Permanent Speed I.",
+        "Permanent Speed I and no fall damage.",
         "Swift Dash",
-        "Dashes in the direction you look.",
+        "Dashes far in the direction you look.",
         "Godspeed",
-        "A huge burst of speed."
+        "A huge burst of speed for 5s."
       ],
       "Health": [
         "Divine Vitality",
@@ -394,16 +394,16 @@
         "Temporal Awareness",
         "Speed and faster combat timing.",
         "Time Slow",
-        "Slows all nearby enemies.",
+        "For 6s a 5-block sphere follows you; everything inside moves at a quarter of its speed.",
         "Time Stop",
-        "Briefly freezes nearby enemies."
+        "Freezes players in a 5-block sphere around where you stand for 2s. Mobs are not frozen."
       ],
       "Glitch": [
         "Reality Breaker",
         "Unstable Reality",
         "Every 4th hit glitches the target with a random distortion (slow, levitate, nausea or a short teleport).",
         "Glitch Dash",
-        "Blink 12 blocks where you look; enemies within 4 blocks of your landing are blinded and slowed.",
+        "Blink up to 12 blocks where you look (stops in front of walls); enemies within 4 blocks of your landing are blinded and slowed.",
         "System Crash",
         "Unleash a glitch field around you for ~6s; nearby enemies suffer random effects (up to 1 heart)."
       ],
