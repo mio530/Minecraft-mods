@@ -1,0 +1,47 @@
+<a class="skip" href="#main">{{nav.skip}}</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a class="brand" href="{{home}}#top" aria-label="{{nav.home}}">
+      <img src="{{r}}assets/logo.png" alt="" width="36" height="36">
+      <span>Ryze<b>SMP</b></span>
+    </a>
+    <nav class="nav-links" aria-label="{{nav.main}}">
+      <a href="{{home}}#cards">{{nav.cards}}</a>
+      <a href="{{home}}#crafting">{{nav.crafting}}</a>
+      <a href="{{home}}#features">{{nav.features}}</a>
+      <a href="{{home}}#mod">{{nav.mod}}</a>
+      <a href="{{home}}#join">{{nav.join}}</a>
+      <div class="dd">
+        <button type="button" class="dd-btn" aria-expanded="false" aria-controls="ddMenu">{{nav.community}} <svg class="ic"><use href="#i-down"/></svg></button>
+        <div class="dd-menu" id="ddMenu">
+          <a href="{{home}}#gallery">{{nav.gallery}}</a>
+          <a href="{{home}}#ranks">{{nav.ranks}}</a>
+          <a href="{{home}}#staff">{{nav.staff}}</a>
+          <a href="{{home}}#performance">{{nav.performance}}</a>
+          <a href="{{home}}#faq">{{nav.faq}}</a>
+        </div>
+      </div>
+    </nav>
+    <div class="nav-cta">
+      <div class="lang" role="group" aria-label="{{nav.lang}}">
+        <a href="{{alt_en}}" hreflang="en" lang="en" class="js-lang" data-lang="en"{{cur_en}} title="English">EN</a>
+        <a href="{{alt_de}}" hreflang="de" lang="de" class="js-lang" data-lang="de"{{cur_de}} title="Deutsch">DE</a>
+      </div>
+      <a class="btn btn-ghost btn-sm js-discord nav-dc" href="https://discord.gg/XtWcbjguGM" target="_blank" rel="noopener"><svg class="ic"><use href="#i-discord"/></svg><span>Discord</span></a>
+      <button type="button" class="btn btn-gold btn-sm js-copy nav-play" data-label="{{nav.play}}"><svg class="ic"><use href="#i-copy"/></svg><span>{{nav.play}}</span></button>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="mnav" aria-label="{{nav.open}}" data-open="{{nav.open}}" data-close="{{nav.close}}"><svg class="ic"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+<div class="mnav" id="mnav" hidden>
+  <nav aria-label="{{nav.mobile}}">
+    <a href="{{home}}#cards">{{nav.cards}}</a><a href="{{home}}#crafting">{{nav.crafting}}</a><a href="{{home}}#features">{{nav.features}}</a><a href="{{home}}#mod">{{nav.mod_long}}</a>
+    <a href="{{home}}#performance">{{nav.performance}}</a><a href="{{home}}#join">{{nav.join_long}}</a><a href="{{home}}#gallery">{{nav.gallery}}</a><a href="{{home}}#ranks">{{nav.ranks}}</a>
+    <a href="{{home}}#staff">{{nav.staff}}</a><a href="{{home}}#faq">{{nav.faq}}</a>
+  </nav>
+  <div class="mnav-cta">
+    <button type="button" class="btn btn-gold js-copy" data-label="{{nav.copy_ip_full}}"><svg class="ic"><use href="#i-copy"/></svg><span>{{nav.copy_ip_full}}</span></button>
+    <a class="btn btn-discord js-discord" href="https://discord.gg/XtWcbjguGM" target="_blank" rel="noopener"><svg class="ic"><use href="#i-discord"/></svg><span>{{common.join_discord}}</span></a>
+  </div>
+</div>

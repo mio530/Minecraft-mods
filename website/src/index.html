@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+{{> head}}
+<title>{{meta.title}}</title>
+<meta name="description" content="{{meta.desc}}">
+<meta name="keywords" content="Minecraft server, Minecraft SMP, survival server, Minecraft 1.21.11 server, Java Edition server, mythical cards, card abilities, PvP, proximity voice chat, deutscher Minecraft Server, Minecraft Survival Server, SMP Server, ryzesmp">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RyzeSMP">
+<meta property="og:url" content="https://ryzesmp.org/{{lang}}/">
+<meta property="og:title" content="{{meta.og_title}}">
+<meta property="og:description" content="{{meta.og_desc}}">
+<meta property="og:image" content="https://ryzesmp.org/og-winter.jpg?v=winter1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="{{meta.locale}}">
+<meta property="og:locale:alternate" content="{{meta.locale_alt}}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{meta.og_title}}">
+<meta name="twitter:description" content="{{meta.tw_desc}}">
+<meta name="twitter:image" content="https://ryzesmp.org/og-winter.jpg?v=winter1">
+<link rel="preload" href="{{r}}assets/shots/the-lobby-island.webp" as="image" fetchpriority="high">
+<script type="application/ld+json">{{jsonld}}</script>
+</head>
+<body>
+{{> sprite}}
+{{> header}}
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="hero-bg" aria-hidden="true">
+    <img src="{{r}}assets/shots/the-lobby-island.webp" alt="" width="1400" height="702" fetchpriority="high">
+    <canvas id="snow"></canvas>
+  </div>
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <p class="pill"><span class="pill-dot"></span>{{hero.pill}}</p>
+      <h1><span>{{hero.h1a}}</span><span class="gold">{{hero.h1b}}</span></h1>
+      <p class="hero-sub">{{hero.sub}}</p>
+      <div class="ipbox">
+        <div class="ipbox-ip"><small>{{common.server_ip}}</small><code>ryzesmp.org</code></div>
+        <button type="button" class="btn btn-gold js-copy" data-label="{{common.copy_ip}}"><svg class="ic"><use href="#i-copy"/></svg><span>{{common.copy_ip}}</span></button>
+      </div>
+      <div class="hero-actions">
+        <a class="btn btn-discord js-discord" href="https://discord.gg/XtWcbjguGM" target="_blank" rel="noopener"><svg class="ic"><use href="#i-discord"/></svg><span>{{common.join_discord}}</span></a>
+        <a class="btn btn-ghost" href="#cards"><span>{{hero.explore}}</span><svg class="ic"><use href="#i-arrow"/></svg></a>
+      </div>
+      <p class="status" aria-live="polite"><span class="dot" id="statusDot"></span><span id="statusText">{{hero.checking}}</span></p>
+    </div>
+    <div class="hand dealing" id="hand" aria-label="{{hero.hand}}"></div>
+  </div>
+  <a class="scroll-cue" href="#facts" aria-label="{{hero.scroll}}"><span></span></a>
+</section>
+
+<section class="facts" id="facts" aria-label="{{facts.label}}">
+  <div class="wrap facts-in">
+    <div class="fact"><svg class="ic"><use href="#i-cards"/></svg><div><b>{{facts.f1}}</b><span>{{facts.f1s}}</span></div></div>
+    <div class="fact"><svg class="ic"><use href="#i-map"/></svg><div><b>{{facts.f2}}</b><span>{{facts.f2s}}</span></div></div>
+    <div class="fact"><svg class="ic"><use href="#i-mic"/></svg><div><b>{{facts.f3}}</b><span>{{facts.f3s}}</span></div></div>
+    <div class="fact"><svg class="ic"><use href="#i-server"/></svg><div><b>{{facts.f4}}</b><span>{{facts.f4s}}</span></div></div>
+  </div>
+</section>
+
+<section class="sec" id="cards">
+  <div class="wrap">
+    <div class="sec-head split">
+      <div>
+        <p class="eyebrow"><span>01</span>{{cards.eyebrow}}</p>
+        <h2>{{cards.h2}}</h2>
+        <p class="lede">{{cards.lede}}</p>
+      </div>
+      <button type="button" class="btn btn-ghost" id="drawBtn"><svg class="ic"><use href="#i-shuffle"/></svg><span>{{cards.draw}}</span></button>
+    </div>
+    <div class="deck-wrap">
+      <div class="deck" id="deck"></div>
+      <aside class="cdetail" id="cardDetail" aria-live="polite"></aside>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-alt" id="crafting">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow"><span>02</span>{{craft.eyebrow}}</p>
+      <h2>{{craft.h2}}</h2>
+      <p class="lede">{{craft.lede}}</p>
+    </div>
+    <div class="picker" id="picker" role="tablist" aria-label="{{craft.choose}}"></div>
+    <div class="craft">
+      <div class="mcgui" role="img" aria-label="{{craft.recipe}}">
+        <p class="mcgui-title">{{craft.gui}}</p>
+        <div class="mcgui-row">
+          <div class="grid3" id="grid"></div>
+          <div class="mcarrow" aria-hidden="true"></div>
+          <div class="slot big" id="result"></div>
+        </div>
+      </div>
+      <div class="craft-info">
+        <div class="ci-head"><div><h3 id="cName"></h3><p id="cRole"></p></div><div class="ci-rit"><svg class="ic"><use href="#i-clock"/></svg><div><b id="cRitual"></b><span>{{craft.ritual_time}}</span></div></div></div>
+        <p class="ci-sub">{{craft.ingredients}}</p>
+        <ul class="legend" id="legend"></ul>
+      </div>
+    </div>
+    <div class="ritual">
+      <article class="step"><span class="step-n">1</span><h3>{{craft.s1}}</h3><p>{{craft.s1p}}</p></article>
+      <article class="step"><span class="step-n">2</span><h3>{{craft.s2}}</h3><p>{{craft.s2p}}</p></article>
+      <article class="step"><span class="step-n">3</span><h3>{{craft.s3}}</h3><p>{{craft.s3p}}</p></article>
+    </div>
+    <div class="cmds">
+      <div class="cmd"><code>/cardrecipes</code><span>{{craft.c1}}</span></div>
+      <div class="cmd"><code>/cards</code><span>{{craft.c2}}</span></div>
+      <div class="cmd"><code>/ability 1</code><span>{{craft.c3}}</span></div>
+      <div class="cmd"><code>/ability 2</code><span>{{craft.c4}}</span></div>
+      <div class="cmd"><code>/withdraw</code><span>{{craft.c5}}</span></div>
+      <div class="cmd"><code>/ctrust &lt;{{common.player}}&gt;</code><span>{{craft.c6}}</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="features">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow"><span>03</span>{{feat.eyebrow}}</p>
+      <h2>{{feat.h2}}</h2>
+      <p class="lede">{{feat.lede}}</p>
+    </div>
+    <div class="bento">
+      <article class="tile t-wide"><svg class="ic"><use href="#i-compass"/></svg><h3>{{feat.rtp}}</h3><p>{{feat.rtpp}}</p><div class="chips"><code>/rtp</code></div></article>
+      <article class="tile"><svg class="ic"><use href="#i-home"/></svg><h3>{{feat.home}}</h3><p>{{feat.homep}}</p><div class="chips"><code>/sethome</code><code>/home</code><code>/delhome</code><code>/spawn</code></div></article>
+      <article class="tile"><svg class="ic"><use href="#i-send"/></svg><h3>{{feat.tpa}}</h3><p>{{feat.tpap}}</p><div class="chips"><code>/tpa &lt;{{common.player}}&gt;</code><code>/tpaccept</code><code>/tpdeny</code></div></article>
+      <article class="tile t-tall t-voice"><svg class="ic"><use href="#i-mic"/></svg><h3>{{feat.voice}}</h3><p>{{feat.voicep}}</p><div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="chips"><span class="chip">Simple Voice Chat</span></div></article>
+      <article class="tile"><svg class="ic"><use href="#i-box"/></svg><h3>{{feat.ec}}</h3><p>{{feat.ecp}}</p><div class="chips"><code>/ec</code></div></article>
+      <article class="tile"><svg class="ic"><use href="#i-trophy"/></svg><h3>{{feat.lb}}</h3><p>{{feat.lbp}}</p><div class="chips"><span class="chip">{{feat.lbc}}</span></div></article>
+      <article class="tile"><svg class="ic"><use href="#i-swords"/></svg><h3>{{feat.cl}}</h3><p>{{feat.clp}}</p><div class="chips"><span class="chip">{{feat.clc}}</span></div></article>
+      <article class="tile"><svg class="ic"><use href="#i-clock"/></svg><h3>{{feat.rs}}</h3><p>{{feat.rsp}}</p><div class="chips"><span class="chip">{{feat.rsc}}</span></div></article>
+      <article class="tile t-inv"><svg class="ic"><use href="#i-undo"/></svg><h3>{{feat.inv}}</h3><p>{{feat.invp}}</p><div class="chips"><span class="chip">{{feat.invc}}</span></div></article>
+    </div>
+    <div class="easy">
+      <div class="easy-head"><h3>{{feat.easy}}</h3><p>{{feat.easyp}}</p></div>
+      <div class="easy-list">
+        <div class="er"><div class="g3s" data-r="0,gold_ingot,0,gold_ingot,apple,gold_ingot,0,gold_ingot,0"></div><span class="er-arrow" aria-hidden="true"></span><img class="pix" data-i="golden_apple" alt="" width="40" height="40"><div><b>{{feat.e1}}</b><span>{{feat.e1s}}</span></div></div>
+        <div class="er"><div class="g3s" data-r="string,0,string,0,string,0,string,0,string"></div><span class="er-arrow" aria-hidden="true"></span><img class="pix" data-i="cobweb" alt="" width="40" height="40"><div><b>{{feat.e2}}</b><span>{{feat.e2s}}</span></div></div>
+        <div class="er"><div class="g3s" data-r="0,0,0,gold_ingot,netherite_scrap,0,0,0,0"></div><span class="er-arrow" aria-hidden="true"></span><img class="pix" data-i="netherite_ingot" alt="" width="40" height="40"><div><b>{{feat.e3}}</b><span>{{feat.e3s}}</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-alt" id="mod">
+  <div class="wrap mod">
+    <div class="mod-copy">
+      <p class="eyebrow"><span>04</span>{{mod.eyebrow}}</p>
+      <h2>{{mod.h2}}</h2>
+      <p class="lede">{{mod.lede}}</p>
+      <div class="mod-dl">
+        <a class="btn btn-gold" href="{{r}}downloads/Mythical_Cards_Rebinded_1.21x.jar" download="Mythical_Cards_Rebinded_1.21x.jar"><svg class="ic"><use href="#i-download"/></svg><span>{{mod.download}}</span></a>
+        <p><b>{{mod.for}}</b><span>{{mod.size}}</span></p>
+      </div>
+      <ol class="install">
+        <li><b>{{mod.i1}}</b><span>{{mod.i1p}}</span></li>
+        <li><b>{{mod.i2}}</b><span>{{mod.i2p}}</span></li>
+        <li><b>{{mod.i3}}</b><span>{{mod.i3p}}</span></li>
+        <li><b>{{mod.i4}}</b><span>{{mod.i4p}}</span></li>
+      </ol>
+      <p class="note">{{mod.optional}}</p>
+    </div>
+    <div class="kb-card">
+      <div class="kb" aria-hidden="true">
+        <div class="kb-row"><span class="key">Q</span><span class="key">W</span><span class="key">E</span><span class="key on">R</span><span class="key">T</span><span class="key">{{mod.k_y}}</span><span class="key">U</span><span class="key">I</span><span class="key">O</span><span class="key">P</span></div>
+        <div class="kb-row r2"><span class="key">A</span><span class="key">S</span><span class="key">D</span><span class="key">F</span><span class="key on">G</span><span class="key">H</span><span class="key">J</span><span class="key">K</span><span class="key">L</span></div>
+        <div class="kb-row r3"><span class="key">{{mod.k_z}}</span><span class="key">X</span><span class="key">C</span><span class="key on">V</span><span class="key on">B</span><span class="key">N</span><span class="key">M</span></div>
+      </div>
+      <ul class="binds">
+        <li class="bind"><kbd>R</kbd><b>{{mod.ab}} 1</b><span>{{mod.same}} /ability 1</span></li>
+        <li class="bind"><kbd>V</kbd><b>{{mod.ab}} 2</b><span>{{mod.same}} /ability 2</span></li>
+        <li class="bind"><kbd>G</kbd><b>{{mod.ab}} 3</b><span>{{mod.same}} /ability 3</span></li>
+        <li class="bind"><kbd>B</kbd><b>{{mod.ab}} 4</b><span>{{mod.same}} /ability 4</span></li>
+      </ul>
+      <p class="note">{{mod.keys}}</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="performance">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow"><span>05</span>{{perf.eyebrow}}</p>
+      <h2>{{perf.h2}}</h2>
+      <p class="lede">{{perf.lede}}</p>
+    </div>
+    <div class="perf">
+      <div class="perf-main">
+        <div class="gauge" role="img" aria-label="20 TPS">
+          <svg viewBox="0 0 200 120" aria-hidden="true"><defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#f5c04a"/></linearGradient></defs><path class="g-bg" d="M20 110 A80 80 0 0 1 180 110"/><path class="g-fg" d="M20 110 A80 80 0 0 1 180 110"/></svg>
+          <div class="g-val"><b data-count="20" data-dec="1">0</b><span>TPS</span></div>
+        </div>
+        <p class="g-cap">{{perf.tps}}</p>
+        <div class="tickbar">
+          <div class="tb-head"><b>{{perf.tick}}</b><span><b data-count="0.3" data-dec="1">0</b> {{perf.tick_used}}</span></div>
+          <div class="tb-track"><div class="tb-fill" style="--w:1.2%"></div></div>
+          <div class="tb-scale"><span>0 ms</span><span>{{perf.lag}}</span></div>
+        </div>
+      </div>
+      <div class="perf-side">
+        <div class="pstat"><b><span data-count="16">0</span> GB</b><span>{{perf.ram}}</span></div>
+        <div class="pstat"><b><span data-count="4">0</span> {{perf.cores}}</b><span>{{perf.coresp}}</span></div>
+        <div class="pstat"><b>Paper</b><span>{{perf.paper}}</span></div>
+        <div class="pstat"><b>Velocity</b><span>{{perf.velocity}}</span></div>
+      </div>
+    </div>
+    <div class="pregen">
+      <div class="map" aria-hidden="true"><div class="map-sq"><div class="map-rtp"></div><div class="map-dot"></div></div></div>
+      <div>
+        <h3>{{perf.pg}}</h3>
+        <p>{{perf.pgp}}</p>
+        <ul class="pg-list">
+          <li><b>{{perf.n10k}}</b><span>{{perf.ow}}</span></li>
+          <li><b>{{perf.n10k}}</b><span>{{perf.end}}</span></li>
+          <li><b>{{perf.n5k}}</b><span>{{perf.nether}}</span></li>
+          <li><b>/rtp</b><span>{{perf.rtp}}</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec join" id="join">
+  <div class="wrap">
+    <div class="join-card">
+      <div class="sec-head">
+        <p class="eyebrow"><span>06</span>{{join.eyebrow}}</p>
+        <h2>{{join.h2}}</h2>
+        <p class="lede">{{join.lede}}</p>
+      </div>
+      <ol class="how">
+        <li><span class="step-n">1</span><h3>{{join.s1}}</h3><p>{{join.s1p}}</p></li>
+        <li><span class="step-n">2</span><h3>{{join.s2}}</h3><p>{{join.s2p}}</p></li>
+        <li><span class="step-n">3</span><h3>{{join.s3}}</h3><p>{{join.s3p}}</p></li>
+      </ol>
+      <div class="ipbox ipbox-lg">
+        <div class="ipbox-ip"><small>{{common.server_ip}}</small><code>ryzesmp.org</code></div>
+        <button type="button" class="btn btn-gold js-copy" data-label="{{common.copy_ip}}"><svg class="ic"><use href="#i-copy"/></svg><span>{{common.copy_ip}}</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="gallery">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow"><span>07</span>{{gal.eyebrow}}</p>
+      <h2>{{gal.h2}}</h2>
+      <p class="lede">{{gal.lede}}</p>
+    </div>
+    <div class="gallery">
+      <button type="button" class="shot g-a"><img src="{{r}}assets/shots/the-lobby-island.webp" alt="{{gal.a}}" loading="lazy" width="1400" height="702"><span class="cap"><b>{{gal.a}}</b><span>{{gal.ap}}</span></span></button>
+      <button type="button" class="shot g-b"><img src="{{r}}assets/shots/spawn-portal.webp" alt="{{gal.b}}" loading="lazy" width="1400" height="712"><span class="cap"><b>{{gal.b}}</b><span>{{gal.bp}}</span></span></button>
+      <button type="button" class="shot g-c"><img src="{{r}}assets/shots/festive-lobby.webp" alt="{{gal.c}}" loading="lazy" width="1400" height="853"><span class="cap"><b>{{gal.c}}</b><span>{{gal.cp}}</span></span></button>
+      <button type="button" class="shot g-d"><img src="{{r}}assets/shots/leaderboards.webp" alt="{{gal.d}}" loading="lazy" width="1400" height="704"><span class="cap"><b>{{gal.d}}</b><span>{{gal.dp}}</span></span></button>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-alt" id="ranks">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow"><span>08</span>{{rr.eyebrow}}</p>
+      <h2>{{rr.h2}}</h2>
+      <p class="lede">{{rr.lede}}</p>
+    </div>
+    <div class="rr">
+      <div><h3 class="rr-t">{{rr.ranks}}</h3><div class="ranks" id="rankList"></div></div>
+      <div class="rules" id="rules"><h3 class="rr-t">{{rr.rules}}</h3><div id="ruleList"></div><p class="note">{{rr.note}}</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="staff">
+  <div class="wrap">
+    <div class="sec-head split">
+      <div>
+        <p class="eyebrow"><span>09</span>{{staff.eyebrow}}</p>
+        <h2>{{staff.h2}}</h2>
+        <p class="lede">{{staff.lede}}</p>
+      </div>
+      <p class="sync" id="staffSync" hidden><span class="dot on"></span>{{staff.sync}}</p>
+    </div>
+    <div class="staff" id="staffList"></div>
+  </div>
+</section>
+
+<section class="sec cta" aria-labelledby="ctaTitle">
+  <div class="wrap">
+    <div class="cta-card">
+      <svg class="cta-logo" aria-hidden="true"><use href="#i-discord"/></svg>
+      <h2 id="ctaTitle">{{cta.h2}}</h2>
+      <p class="lede">{{cta.lede}}</p>
+      <p class="dcount" id="discordCount" hidden></p>
+      <div class="cta-actions">
+        <a class="btn btn-discord btn-lg js-discord" href="https://discord.gg/XtWcbjguGM" target="_blank" rel="noopener"><svg class="ic"><use href="#i-discord"/></svg><span>{{common.join_discord}}</span></a>
+        <button type="button" class="btn btn-ghost btn-lg js-copy" data-label="{{common.copy_ip}}"><svg class="ic"><use href="#i-copy"/></svg><span>{{common.copy_ip}}</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="faq">
+  <div class="wrap faq-wrap">
+    <div class="sec-head">
+      <p class="eyebrow"><span>10</span>FAQ</p>
+      <h2>{{faq.h2}}</h2>
+      <p class="lede">{{faq.lede}}</p>
+    </div>
+    <div class="faq">{{faq_html}}</div>
+  </div>
+</section>
+</main>
+
+<dialog class="lb" id="lb" aria-label="{{lb.label}}">
+  <button type="button" class="lb-btn lb-close" id="lbClose" aria-label="{{lb.close}}"><svg class="ic"><use href="#i-x"/></svg></button>
+  <button type="button" class="lb-btn lb-prev" id="lbPrev" aria-label="{{lb.prev}}"><svg class="ic"><use href="#i-arrow"/></svg></button>
+  <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+  <button type="button" class="lb-btn lb-next" id="lbNext" aria-label="{{lb.next}}"><svg class="ic"><use href="#i-arrow"/></svg></button>
+</dialog>
+<div class="tip" id="tip" aria-hidden="true"></div>
+{{> footer}}
+</body>
+</html>

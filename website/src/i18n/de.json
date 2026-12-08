@@ -1,0 +1,592 @@
+{
+  "meta": {
+    "title": "RyzeSMP – Minecraft Survival-SMP-Server mit 14 mythischen Karten | Java 1.21.11",
+    "desc": "RyzeSMP ist ein Minecraft Java Survival-SMP-Server (1.21.11) rund um 14 mythische Karten mit Fähigkeiten. Crafte deine Karte, kämpfe, werde Teil der Community. IP: ryzesmp.org",
+    "og_title": "RyzeSMP – Minecraft Survival-SMP mit mythischen Karten",
+    "og_desc": "Erschaffe einen Gott. Überlebe mit ihm. Minecraft Java 1.21.11 Survival-SMP mit 14 mythischen Karten. Joine über ryzesmp.org",
+    "tw_desc": "Minecraft Java 1.21.11 Survival-SMP mit 14 mythischen Karten. IP: ryzesmp.org",
+    "locale": "de_DE",
+    "locale_alt": "en_US"
+  },
+  "nav": {
+    "skip": "Zum Inhalt springen",
+    "home": "RyzeSMP Startseite",
+    "main": "Hauptmenü",
+    "mobile": "Mobiles Menü",
+    "cards": "Karten",
+    "crafting": "Herstellung",
+    "features": "Funktionen",
+    "mod": "Mod",
+    "mod_long": "Begleit-Mod",
+    "join": "Beitreten",
+    "join_long": "So trittst du bei",
+    "community": "Community",
+    "gallery": "Galerie",
+    "ranks": "Ränge & Regeln",
+    "staff": "Team",
+    "performance": "Performance",
+    "faq": "FAQ",
+    "lang": "Sprache",
+    "play": "Jetzt spielen",
+    "open": "Menü öffnen",
+    "close": "Menü schließen",
+    "copy_ip_full": "IP kopieren: ryzesmp.org"
+  },
+  "common": {
+    "server_ip": "Server-IP",
+    "copy_ip": "IP kopieren",
+    "join_discord": "Discord beitreten",
+    "player": "Spieler"
+  },
+  "hero": {
+    "pill": "Java Edition 1.21.11 · Survival-SMP",
+    "h1a": "Erschaffe einen Gott.",
+    "h1b": "Überlebe mit ihm.",
+    "sub": "RyzeSMP ist ein Minecraft Java Survival-Server rund um 14 mythische Karten. Sammle seltene Items, crafte deine Karte und kämpfe mit ihren Kräften.",
+    "explore": "Karten entdecken",
+    "checking": "Server wird geprüft…",
+    "hand": "Ausgewählte Karten",
+    "scroll": "Nach unten scrollen"
+  },
+  "facts": {
+    "label": "Auf einen Blick",
+    "f1": "14 mythische Karten",
+    "f1s": "Jede mit Passiv und zwei Fähigkeiten",
+    "f2": "Vorgenerierte Welt",
+    "f2s": "Kein Chunk-Lag beim Erkunden",
+    "f3": "Proximity-Voice-Chat",
+    "f3s": "Mit Simple Voice Chat",
+    "f4": "Paper + Velocity",
+    "f4s": "Optimiertes 1.21.11-Setup"
+  },
+  "cards": {
+    "eyebrow": "Das Deck",
+    "h2": "Vierzehn Karten.<br>Vierzehn Kräfte.",
+    "lede": "Jede Karte hat eine passive Kraft, die immer aktiv ist, und zwei Fähigkeiten, die du selbst auslöst. Wähle eine Karte, um zu sehen, was sie kann.",
+    "draw": "Zufällige Karte ziehen"
+  },
+  "craft": {
+    "eyebrow": "Herstellung",
+    "h2": "Karten werden verdient, nicht verschenkt.",
+    "lede": "Du craftest deine Karte selbst an einer Werkbank aus seltenen Items. Wähle eine Karte, um ihr Rezept zu sehen.",
+    "choose": "Karte wählen",
+    "recipe": "Crafting-Rezept",
+    "gui": "Handwerk",
+    "ritual_time": "Ritualdauer",
+    "ingredients": "Zutaten",
+    "s1": "Items sammeln",
+    "s1p": "Jede Karte braucht seltene Beute wie Nethersterne, Schwere Kerne oder Rüstungsbesätze. Plane deine Touren.",
+    "s2": "Ritual starten",
+    "s2p": "Lege die Items in genau der richtigen Form in eine Werkbank. Das Craften startet ein Ritual, das der ganze Server sieht.",
+    "s3": "Werkbank beschützen",
+    "s3p": "Halte die Werkbank sicher, bis der Timer abläuft. Wird sie zerstört, bricht das Ritual ab. Es kann immer nur ein Ritual gleichzeitig laufen, danach gibt es 10 Minuten Pause.",
+    "c1": "Alle Rezepte im Spiel ansehen",
+    "c2": "Sehen, wem welche Karte gehört",
+    "c3": "Deine erste Fähigkeit nutzen",
+    "c4": "Deine zweite Fähigkeit nutzen",
+    "c5": "Deine ausgerüstete Karte ablegen",
+    "c6": "Deine Fähigkeiten treffen diesen Spieler nicht"
+  },
+  "feat": {
+    "eyebrow": "Komfort",
+    "h2": "Survival, ohne Umwege.",
+    "lede": "Alles, was Survival angenehmer macht, ohne das Spiel kaputtzumachen.",
+    "rtp": "Zufalls-Teleport",
+    "rtpp": "Lande an einem sicheren, zufälligen Ort bis zu 3.000 Blöcke vom Spawn entfernt.",
+    "home": "Home und Spawn",
+    "homep": "Speichere ein Home und teleportiere dich zurück, oder kehre von überall zum Spawn zurück.",
+    "tpa": "Teleport-Anfragen",
+    "tpap": "Frag einen Freund, ob du dich zu ihm teleportieren darfst. Er entscheidet.",
+    "voice": "Proximity-Voice-Chat",
+    "voicep": "Installiere die Mod Simple Voice Chat und sprich mit Spielern in deiner Nähe.",
+    "ec": "Mobile Endertruhe",
+    "ecp": "MVPs können ihre Endertruhe von überall öffnen.",
+    "lb": "Bestenlisten",
+    "lbp": "Meiste Kills, meiste Tode und längste Spielzeit, live in der Lobby.",
+    "lbc": "Top 5",
+    "cl": "Combat-Log",
+    "clp": "Wer sich im Kampf ausloggt, stirbt. Bring zu Ende, was du anfängst.",
+    "clc": "Kampfmarkierung",
+    "rs": "Neustart-Warnungen",
+    "rsp": "Vor jedem Neustart gibt es einen Countdown, damit niemand Fortschritt verliert.",
+    "rsc": "Automatische Warnung",
+    "inv": "Inventar-Wiederherstellung",
+    "invp": "Items durch einen Bug oder Lag verloren? Das Team kann sie dir zurückgeben.",
+    "invc": "Team fragen",
+    "easy": "Einfachere Rezepte",
+    "easyp": "Ein paar Vanilla-Rezepte sind auf RyzeSMP günstiger.",
+    "e1": "Goldener Apfel",
+    "e1s": "4 Goldbarren, 1 Apfel",
+    "e2": "Spinnennetz",
+    "e2s": "5 Fäden",
+    "e3": "Netheritbarren",
+    "e3s": "1 Goldbarren, 1 Netheritplatte"
+  },
+  "mod": {
+    "eyebrow": "Begleit-Mod",
+    "h2": "Fähigkeiten mit einer Taste.",
+    "lede": "Mitten im Kampf /ability zu tippen ist langsam. Unsere kostenlose Begleit-Mod legt deine Kartenfähigkeiten auf Tasten, damit du sie sofort einsetzen kannst.",
+    "download": "Mod herunterladen",
+    "for": "Für Fabric, Minecraft 1.21.11",
+    "size": "Dateigröße 4 KB",
+    "i1": "Fabric installieren",
+    "i1p": "Nutze den <a href=\"https://fabricmc.net/use/installer/\" target=\"_blank\" rel=\"noopener\">Fabric-Installer</a> und wähle Minecraft 1.21.11.",
+    "i2": "Fabric API holen",
+    "i2p": "Lade die <a href=\"https://modrinth.com/mod/fabric-api\" target=\"_blank\" rel=\"noopener\">Fabric API</a> für 1.21.11 herunter.",
+    "i3": "Beide Mods einfügen",
+    "i3p": "Lege die Fabric API und unsere Mod in deinen Ordner <code>.minecraft/mods</code>.",
+    "i4": "Starten und joinen",
+    "i4p": "Starte das Fabric-Profil und verbinde dich mit ryzesmp.org. Die Tasten funktionieren sofort.",
+    "optional": "Die Mod ist optional. Du kannst auch ohne sie spielen und stattdessen /ability nutzen.",
+    "ab": "Fähigkeit",
+    "same": "wie",
+    "keys": "Das sind die Standardtasten. Du kannst sie jederzeit unter Optionen, Steuerung, Tastenbelegung ändern.",
+    "k_y": "Z",
+    "k_z": "Y"
+  },
+  "perf": {
+    "eyebrow": "Performance",
+    "h2": "Gebaut für flüssiges Spielen.",
+    "lede": "Ein laggender Server ruiniert jeden Kampf. RyzeSMP läuft auf starker Hardware mit viel Reserve, damit Fähigkeiten, Kristalle und große Schlachten flüssig bleiben.",
+    "tps": "20 Ticks pro Sekunde sind das Maximum, das Minecraft schaffen kann. Bei unserer letzten Messung hielt RyzeSMP die vollen 15 Minuten konstant 20,0.",
+    "tick": "Tick-Zeit",
+    "tick_used": "ms von 50 ms Budget genutzt",
+    "lag": "Lag beginnt ab 50 ms",
+    "ram": "RAM reserviert für die Survival-Welt",
+    "cores": "Kerne",
+    "coresp": "CPU-Kerne für die Survival-Welt",
+    "paper": "optimierte 1.21.11-Serversoftware",
+    "velocity": "schneller Proxy zwischen Lobby und Survival",
+    "pg": "Die ganze Karte ist bereits generiert",
+    "pgp": "Das Generieren neuer Chunks ist auf den meisten Servern die größte Lag-Ursache. Wir haben die Welt vorab generiert, damit Erkunden, Fliegen und Teleportieren den Server nie ins Stocken bringen.",
+    "ow": "Blöcke in der Oberwelt",
+    "end": "Blöcke im End",
+    "nether": "Blöcke im Nether",
+    "rtp": "landet immer in der fertigen Karte",
+    "n10k": "10.000 × 10.000",
+    "n5k": "5.000 × 5.000"
+  },
+  "join": {
+    "eyebrow": "So trittst du bei",
+    "h2": "In weniger als einer Minute im Spiel.",
+    "lede": "Du brauchst Minecraft Java Edition. Bedrock wird nicht unterstützt.",
+    "s1": "Minecraft starten",
+    "s1p": "Starte Minecraft Java Edition in Version 1.21.11.",
+    "s2": "Server hinzufügen",
+    "s2p": "Öffne Mehrspieler, klicke auf Server hinzufügen und gib <code>ryzesmp.org</code> ein.",
+    "s3": "Ressourcenpaket annehmen",
+    "s3p": "Das Server-Paket fügt die Kartentexturen hinzu. Es ist zum Spielen erforderlich."
+  },
+  "gal": {
+    "eyebrow": "Galerie",
+    "h2": "Schau dich um.",
+    "lede": "Screenshots aus der Lobby. Klicke auf ein Bild, um es größer zu sehen.",
+    "a": "Die Lobby-Insel",
+    "ap": "Ein Blick auf die ganze winterliche Lobby-Insel.",
+    "b": "Spawn & Portal",
+    "bp": "Dein erster Halt. Geh durch das Portal, um in die Survival-Welt zu kommen.",
+    "c": "Festliche Lobby",
+    "cp": "Winterliche Dekoration rund um den Spawn.",
+    "d": "Bestenlisten",
+    "dp": "Die besten Spieler bei Kills, Toden und Spielzeit."
+  },
+  "rr": {
+    "eyebrow": "Ränge & Regeln",
+    "h2": "Klare Rollen. Faires Spiel.",
+    "lede": "Öffne einen Rang, um zu sehen, was er kann. Die Regeln sind kurz: Spiel fair und behandle andere gut.",
+    "ranks": "Ränge",
+    "rules": "Regeln",
+    "note": "Über alles, was hier nicht steht, entscheidet das Team. Ein Regelverstoß kann je nach Schwere zu einer Verwarnung, einem Mute, Kick oder Bann führen."
+  },
+  "staff": {
+    "eyebrow": "Das Team",
+    "h2": "Die Menschen hinter RyzeSMP.",
+    "lede": "Du brauchst Hilfe, willst einen Entbannungsantrag stellen oder jemanden melden? Schreib dem Team auf Discord.",
+    "sync": "Mit Discord synchronisiert"
+  },
+  "cta": {
+    "h2": "Werde Teil der Community.",
+    "lede": "Erhalte Server-News, finde Mitspieler, melde Spieler und sprich mit dem Team."
+  },
+  "faq": {
+    "h2": "Schnelle Antworten.",
+    "lede": "Alles, was du über den Minecraft-Server RyzeSMP wissen musst.",
+    "items": [
+      [
+        "Wie lautet die Server-IP von RyzeSMP?",
+        "Die IP ist <b>ryzesmp.org</b>. Öffne Minecraft Java Edition, geh auf Mehrspieler, klicke auf Server hinzufügen und gib ryzesmp.org ein."
+      ],
+      [
+        "Welche Minecraft-Version brauche ich?",
+        "RyzeSMP läuft auf Minecraft Java Edition 1.21.11. Die Bedrock Edition wird nicht unterstützt."
+      ],
+      [
+        "Was unterscheidet RyzeSMP von anderen SMP-Servern?",
+        "RyzeSMP ist ein Survival-SMP rund um 14 mythische Karten. Du craftest eine Karte selbst aus seltenen Items in einem serverweiten Ritual und kämpfst dann mit ihrer passiven Kraft und zwei Fähigkeiten."
+      ],
+      [
+        "Brauche ich Mods zum Spielen?",
+        "Nein. Ein Vanilla-Java-Client reicht. Das Server-Ressourcenpaket ist erforderlich und fügt die Kartentexturen hinzu. Eine optionale Fabric-Begleit-Mod legt die Kartenfähigkeiten auf Tasten, und Simple Voice Chat ergänzt den Proximity-Voice-Chat."
+      ],
+      [
+        "Laggt der Server?",
+        "RyzeSMP läuft auf Paper hinter einem Velocity-Proxy, und die ganze Karte ist vorab generiert. Erkunden und Teleportieren verursachen deshalb keinen Chunk-Lag."
+      ],
+      [
+        "Wo bekomme ich Hilfe oder melde einen Spieler?",
+        "Tritt dem RyzeSMP-Discord bei und schreib dem Team."
+      ]
+    ]
+  },
+  "lb": {
+    "label": "Bildbetrachter",
+    "close": "Schließen",
+    "prev": "Vorheriges Bild",
+    "next": "Nächstes Bild"
+  },
+  "foot": {
+    "tagline": "Minecraft Java Survival mit 14 mythischen Karten. Erschaffe einen Gott. Überlebe mit ihm.",
+    "play": "Spielen",
+    "legal": "Rechtliches",
+    "privacy": "Datenschutz",
+    "cookies": "Cookie-Einstellungen",
+    "about_t": "Über RyzeSMP",
+    "about": "RyzeSMP ist ein Minecraft Java Survival-Server (SMP) für Version 1.21.11. Das Besondere: 14 mythische Karten, die du selbst aus seltenen Items craftest und mit eigenen Fähigkeiten im Kampf einsetzt. Dazu kommen Proximity-Voice-Chat, eine vorgenerierte Welt ohne Chunk-Lag, Home, TPA und RTP. Server-IP: ryzesmp.org",
+    "mojang": "Nicht mit Mojang oder Microsoft verbunden."
+  },
+  "cc": {
+    "title": "Cookies & Datenschutz",
+    "text": "Wir nutzen notwendigen Speicher, um die Seite zu betreiben und deine Auswahl zu merken. Mit deiner Zustimmung laden wir außerdem Live-Daten (Spieler, Discord-Mitglieder, Team) von unserem eigenen Server. Keine Werbung, kein Tracking.",
+    "policy": "Datenschutzerklärung",
+    "reject": "Alle ablehnen",
+    "accept": "Alle akzeptieren"
+  },
+  "priv": {
+    "title": "Datenschutzerklärung",
+    "back": "Zurück zu RyzeSMP"
+  },
+  "js": {
+    "copied": "Kopiert",
+    "toast_copied": "IP kopiert. Füge sie unter Mehrspieler, Server hinzufügen ein.",
+    "toast_copy_fail": "Kopieren nicht möglich. Die IP lautet ryzesmp.org",
+    "online_1": "1 Spieler gerade online",
+    "online_n": "{n} Spieler gerade online",
+    "offline": "Der Server ist gerade offline",
+    "unavailable": "Serverstatus nicht verfügbar",
+    "denied": "Tritt bei, um zu sehen, wer online ist",
+    "discord_count": "{m} Mitglieder, {o} gerade online",
+    "passive": "Passiv",
+    "passive_long": "Passiv, immer aktiv",
+    "ability": "Fähigkeit",
+    "ab1_long": "Fähigkeit 1, Taste R mit der Mod",
+    "ab2_long": "Fähigkeit 2, Taste V mit der Mod",
+    "see_recipe": "Rezept ansehen",
+    "card_label": "Karte {n}. Kräfte anzeigen",
+    "goto_card": "Karte {n} ansehen",
+    "card_item": "Karte {n}",
+    "min": "Min.",
+    "sec": "Sek.",
+    "skin_of": "Skin von {n}",
+    "discord": "Discord",
+    "cannot": "Nicht erlaubt",
+    "cards": {
+      "Zeus": [
+        "Gott des Blitzes",
+        "Elektrische Präsenz",
+        "Verursacht bei jedem Treffer zusätzlichen Nahkampfschaden.",
+        "Donnerschlag",
+        "Ruft einen Blitz auf den Gegner, den du anvisierst.",
+        "Göttersturm",
+        "Beschwört einen Sturm, der alle Gegner in der Nähe trifft."
+      ],
+      "Poseidon": [
+        "Herrscher der Meere",
+        "Gezeitenkraft",
+        "Dauerhaft Gunst des Delfins im Wasser.",
+        "Flutwelle",
+        "Schleudert eine Welle, die Gegner zurückstößt.",
+        "Gezeitensog",
+        "Zieht Gegner in der Nähe zu dir."
+      ],
+      "Hades": [
+        "Herr der Seelen",
+        "Seelensammler",
+        "Jeder Kill erhöht deine maximale Gesundheit.",
+        "Seelenriss",
+        "Entreißt einem Ziel Leben und heilt dich.",
+        "Höllensturz",
+        "Zieht einen Gegner nach unten und hält ihn fest."
+      ],
+      "Ares": [
+        "Gott des Krieges",
+        "Kriegsschwung",
+        "Dein Schaden steigt, je öfter du dasselbe Ziel triffst.",
+        "Blutrausch",
+        "Gerate in Rage für mehr Schaden und Resistenz.",
+        "Duell der Götter",
+        "Zwingt ein Ziel in ein Duell und stärkt dich."
+      ],
+      "Gojo": [
+        "Der Auserwählte",
+        "Unendlichkeit",
+        "Wehrt in regelmäßigen Abständen eingehende Treffer ab.",
+        "Verfluchte Technik Blau",
+        "Zieht Gegner in einen zermalmenden Punkt.",
+        "Verfluchte Technik Rot",
+        "Eine abstoßende Explosion. Blau und Rot verbinden sich zur Hohlen Vernichtung."
+      ],
+      "Warden": [
+        "Macht der Tiefen Dunkelheit",
+        "Körper der Tiefe",
+        "Gewährt Resistenz und sendet Dunkelheit-Impulse auf Gegner.",
+        "Schallschlag",
+        "Eine Schallexplosion, die Rüstung durchdringt.",
+        "Wächtersinn",
+        "Spürt Spieler in der Nähe auf und macht sie sichtbar."
+      ],
+      "Wither": [
+        "Bote des Verfalls",
+        "Verdorrende Aura",
+        "Dauerhaft +13 Herzen.",
+        "Wither-Schädel",
+        "Feuert einen Schädel, der Ausdörrung verursacht.",
+        "Wither-Explosion",
+        "Bricht in einer Explosion aus, die Gegner verdorren lässt."
+      ],
+      "Chronos": [
+        "Meister der Zeit",
+        "Der Zeit voraus",
+        "Dauerhaft Schnelligkeit I.",
+        "Zeitrücklauf",
+        "Setzt dich auf eine frühere Position und Gesundheit zurück.",
+        "Zeitsperre",
+        "Friert ein Ziel an Ort und Stelle ein."
+      ],
+      "Hermes": [
+        "Gott der Geschwindigkeit",
+        "Flinker Läufer",
+        "Dauerhaft Schnelligkeit I.",
+        "Blitzsprint",
+        "Sprintet in deine Blickrichtung.",
+        "Göttertempo",
+        "Ein gewaltiger Geschwindigkeitsschub."
+      ],
+      "Health": [
+        "Göttliche Lebenskraft",
+        "Große Gesundheit",
+        "Dauerhaft zusätzliche Herzen.",
+        "Lebensraub-Aura",
+        "Heilt dich durch Schaden, der in deiner Nähe verursacht wird.",
+        "Gott der Gesundheit",
+        "Sofortheilung plus Regeneration."
+      ],
+      "Gravity": [
+        "Meister des Raums",
+        "Schwere Aura",
+        "Verlangsamt Gegner um dich herum.",
+        "Gravitationsstoß",
+        "Stößt Gegner von dir weg.",
+        "Schwarzes Loch",
+        "Ein Wirbel, der Gegner anzieht und verletzt."
+      ],
+      "Time": [
+        "Herrscher über die Zeit",
+        "Zeitgespür",
+        "Schnelligkeit und schnelleres Kampftiming.",
+        "Zeitlupe",
+        "Verlangsamt alle Gegner in der Nähe.",
+        "Zeitstopp",
+        "Friert Gegner in der Nähe kurz ein."
+      ],
+      "Glitch": [
+        "Realitätsbrecher",
+        "Gravitative Instabilität",
+        "Verzerrt die Bewegung um Gegner herum.",
+        "Gravitationsstoß",
+        "Stößt Gegner mit einer Verzerrung weg.",
+        "Schwarzes Loch",
+        "Lässt den Raum zu einem Wirbel zusammenstürzen."
+      ],
+      "Haste": [
+        "Meisterminer",
+        "Bergbaurausch",
+        "Dauerhaft Eile für schnelleres Abbauen.",
+        "Werkzeugsegen",
+        "Verstärkt Effizienz, Glück und Haltbarkeit deines Werkzeugs.",
+        "Sofortabbau",
+        "Baue 5 Sekunden lang Blöcke sofort ab."
+      ]
+    },
+    "ranks": {
+      "Owner": [
+        "Owner",
+        "Voller Zugriff auf alles.",
+        [
+          "Leitet den Server und das Team"
+        ]
+      ],
+      "Admin": [
+        "Admin",
+        "Alles außer LuckPerms, WorldEdit, WorldGuard und GrimAC.",
+        [
+          "Spielmodus mit /creative, /survival und /spectator",
+          "Volle Moderation: temporäre und permanente Banns, IP-Banns, Mutes, Kicks und Verwarnungen",
+          "Eigene Endertruhe mit /ec",
+          "Inventare und Endertruhen mit /invsee und /endersee ansehen und bearbeiten",
+          "TAB, Vanish, NPCs und Server-Tools"
+        ]
+      ],
+      "Mod": [
+        "Mod",
+        "Moderation mit temporären Strafen.",
+        [
+          "Spieler temporär bannen und muten",
+          "Spieler kicken und verwarnen",
+          "Strafinfos und -verlauf einsehen",
+          "Team-Benachrichtigungen erhalten"
+        ]
+      ],
+      "Helper": [
+        "Helper",
+        "Unterstützt Spieler und moderiert den Chat.",
+        [
+          "Spieler temporär muten",
+          "Spieler kicken und verwarnen",
+          "Strafinfos und -verlauf einsehen",
+          "Team-Benachrichtigungen erhalten"
+        ],
+        [
+          "Kann keine Spieler bannen"
+        ]
+      ],
+      "Jr. Helper": [
+        "Jr. Helper",
+        "Neue Teammitglieder in der Einarbeitung.",
+        [
+          "Spieler verwarnen",
+          "Strafinfos einsehen",
+          "Team-Benachrichtigungen erhalten"
+        ]
+      ],
+      "MVP": [
+        "MVP",
+        "Unterstützer-Rang mit besonderem Namensschild.",
+        [
+          "Eigene Endertruhe überall mit /ec öffnen"
+        ]
+      ],
+      "Media": [
+        "Media",
+        "Für Content Creator, die auf RyzeSMP spielen.",
+        [
+          "Besonderes Namensschild"
+        ]
+      ],
+      "Player": [
+        "Player",
+        "Hier fängt jeder an.",
+        [
+          "Volles Survival, Karten, Home, RTP und TPA"
+        ]
+      ]
+    },
+    "roles": {
+      "Owner": "Owner",
+      "Co-Owner": "Co-Owner",
+      "Admin": "Admin",
+      "Moderator": "Moderator",
+      "Developer": "Entwickler",
+      "Helper": "Helper",
+      "Jr. Helper": "Jr. Helper",
+      "Team": "Team"
+    },
+    "rules": [
+      [
+        "Faires Spiel",
+        [
+          "Keine Hack-Clients, Cheats oder modifizierten Clients, die einen Vorteil verschaffen.",
+          "Kein X-Ray und keine Mods oder Pakete, die Erze oder Gelände sichtbar machen.",
+          "Keine Autoclicker oder Makros. Über 200 Klicks pro Sekunde führen zum sofortigen Kick.",
+          "Nur faires PvP. Keine Crash-Tools, Lag-Maschinen oder Exploits.",
+          "Keine Kampfautomatisierung wie AutoCrystal oder KillAura.",
+          "Keine Schlupflöcher ausnutzen und keine Regeln umgehen."
+        ]
+      ],
+      [
+        "Respekt",
+        [
+          "Keine Beleidigungen, kein toxisches Verhalten und keine Diskriminierung jeglicher Art.",
+          "Kein Doxxing und kein Teilen privater Informationen anderer.",
+          "Keine Drohungen, keine Erpressung und keine Aufforderung zur Selbstverletzung.",
+          "Keine Belästigung, kein Mobbing und kein gezieltes Angreifen anderer Spieler.",
+          "Kein Betrug, kein Griefing und kein Stehlen."
+        ]
+      ],
+      [
+        "Chat & Community",
+        [
+          "Kein Spam, keine übermäßige Großschreibung und kein Chat-Flooding.",
+          "Nicht als Teammitglied oder anderer Spieler ausgeben.",
+          "Keine unangemessenen Namen, Skins oder Bauten.",
+          "Keine Werbung für andere Server oder Netzwerke.",
+          "Hör auf das Team. Strafen liegen in seinem Ermessen."
+        ]
+      ]
+    ],
+    "items": {
+      "amethyst_shard": "Amethystscherbe",
+      "apple": "Apfel",
+      "beacon": "Leuchtfeuer",
+      "blue_ice": "Blaueis",
+      "bolt_armor_trim_smithing_template": "Rüstungsbesatz „Bolzen“",
+      "cake": "Kuchen",
+      "clock": "Uhr",
+      "cobweb": "Spinnennetz",
+      "conduit": "Aquisitor",
+      "crafting_table": "Werkbank",
+      "creeper_head": "Creeper-Kopf",
+      "crying_obsidian": "Weinender Obsidian",
+      "deepslate_emerald_ore": "Tiefenschiefer-Smaragderz",
+      "diamond_block": "Diamantblock",
+      "diamond_boots": "Diamantstiefel",
+      "diamond_pickaxe": "Diamantspitzhacke",
+      "dragon_breath": "Drachenatem",
+      "dragon_egg": "Drachenei",
+      "dragon_head": "Drachenkopf",
+      "echo_shard": "Echoscherbe",
+      "enchanted_golden_apple": "Verzauberter goldener Apfel",
+      "end_crystal": "Endkristall",
+      "ender_eye": "Enderauge",
+      "eye_armor_trim_smithing_template": "Rüstungsbesatz „Auge“",
+      "flow_armor_trim_smithing_template": "Rüstungsbesatz „Fluss“",
+      "gold_block": "Goldblock",
+      "gold_ingot": "Goldbarren",
+      "golden_apple": "Goldener Apfel",
+      "heavy_core": "Schwerer Kern",
+      "lightning_rod": "Blitzableiter",
+      "lodestone": "Leitstein",
+      "magma_cream": "Magmacreme",
+      "music_disc_creator_music_box": "Schallplatte (Creator, Spieluhr)",
+      "nautilus_shell": "Nautilusschale",
+      "nether_star": "Netherstern",
+      "netherite_ingot": "Netheritbarren",
+      "netherite_scrap": "Netheritplatte",
+      "pearlescent_froglight": "Perlmutt-Froschlicht",
+      "rabbit_foot": "Hasenpfote",
+      "recovery_compass": "Bergungskompass",
+      "rib_armor_trim_smithing_template": "Rüstungsbesatz „Rippe“",
+      "sculk_shrieker": "Sculk-Kreischer",
+      "silence_armor_trim_smithing_template": "Rüstungsbesatz „Stille“",
+      "skeleton_skull": "Skelettschädel",
+      "skull_banner_pattern": "Bannervorlage „Schädel“",
+      "skull_pottery_sherd": "Töpferscherbe „Schädel“",
+      "string": "Faden",
+      "tide_armor_trim_smithing_template": "Rüstungsbesatz „Gezeiten“",
+      "totem_of_undying": "Totem der Unsterblichkeit",
+      "trident": "Dreizack",
+      "wind_charge": "Windkugel",
+      "wither_rose": "Wither-Rose",
+      "wither_skeleton_skull": "Witherskelettschädel"
+    }
+  }
+}

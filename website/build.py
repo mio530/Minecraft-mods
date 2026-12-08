@@ -1,0 +1,138 @@
+#!/usr/bin/env python3
+"""Builds the static RyzeSMP site into dist/.
+
+  python3 build.py
+
+src/index.html, src/privacy.html  page templates ({{key}}, {{> partial}})
+src/partials/*.html, sprite.svg   shared header, footer, head
+src/i18n/<lang>.json              all visible text, one file per language
+src/i18n/privacy.<lang>.html      privacy policy body per language
+static/                           images, fonts, downloads (copied as is)
+
+Output: dist/en/..., dist/de/... plus root redirects (/ and /datenschutz.html).
+English is the default and the fallback for any missing translation.
+"""
+import json, re, shutil, sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+SRC, DIST = ROOT / "src", ROOT / "dist"
+LANGS = ["en", "de"]          # first = default + fallback
+PAGES = {"index.html": "", "privacy.html": "privacy.html"}   # template -> file name inside /<lang>/
+
+
+def merge(base, over, path, missing):
+    """Language dict over the English one; record keys that fall back."""
+    if isinstance(base, dict):
+        out = {}
+        for k, v in base.items():
+            if isinstance(over, dict) and k in over:
+                out[k] = merge(v, over[k], f"{path}.{k}", missing)
+            else:
+                missing.append(f"{path}.{k}"); out[k] = v
+        return out
+    return over
+
+
+def flat(d, p=""):
+    for k, v in d.items():
+        key = f"{p}{k}"
+        if isinstance(v, dict):
+            yield from flat(v, key + ".")
+        else:
+            yield key, v
+
+
+def esc(s):
+    return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
+
+
+def render(tpl, vals, partials):
+    for _ in range(3):
+        tpl = re.sub(r"\{\{> (\w+)\}\}", lambda m: partials[m.group(1)], tpl)
+    def sub(m):
+        k = m.group(1)
+        if k not in vals:
+            sys.exit(f"missing key: {k}")
+        return vals[k]
+    return re.sub(r"\{\{([\w.]+)\}\}", sub, tpl)
+
+
+def faq(items):
+    return "\n".join(
+        f'<details><summary>{q}<svg class="ic"><use href="#i-down"/></svg></summary><p>{a}</p></details>' for q, a in items)
+
+
+def jsonld(t, lang):
+    strip = lambda s: re.sub(r"<[^>]+>", "", s)
+    g = [
+        {"@type": "WebSite", "@id": "https://ryzesmp.org/#website", "url": "https://ryzesmp.org/", "name": "RyzeSMP",
+         "description": t["meta"]["desc"], "inLanguage": LANGS},
+        {"@type": "Organization", "@id": "https://ryzesmp.org/#org", "name": "RyzeSMP", "url": "https://ryzesmp.org/",
+         "logo": "https://ryzesmp.org/x/icon", "sameAs": ["https://discord.gg/XtWcbjguGM"]},
+        {"@type": "FAQPage", "inLanguage": lang, "mainEntity": [
+            {"@type": "Question", "name": strip(q), "acceptedAnswer": {"@type": "Answer", "text": strip(a)}}
+            for q, a in t["faq"]["items"]]},
+    ]
+    return json.dumps({"@context": "https://schema.org", "@graph": g}, ensure_ascii=False).replace("</", "<\\/")
+
+
+def redirect(page):
+    alts = "".join(f'<link rel="alternate" hreflang="{l}" href="https://ryzesmp.org/{l}/{page}">' for l in LANGS)
+    return f"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>RyzeSMP</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://ryzesmp.org/en/{page}">{alts}<link rel="alternate" hreflang="x-default" href="https://ryzesmp.org/en/{page}">
+<script>var l;try{{l=localStorage.getItem("ryze_lang")}}catch(e){{}}location.replace((l==="de"?"de":"en")+"/{page}"+location.hash);</script>
+<noscript><meta http-equiv="refresh" content="0;url=en/{page}"></noscript>
+<style>body{{background:#080714;color:#eef0ff;font:16px system-ui;display:grid;place-items:center;min-height:100vh;margin:0}}a{{color:#f5c04a}}</style>
+</head><body><p><a href="en/{page}">English</a> · <a href="de/{page}">Deutsch</a></p></body></html>
+"""
+
+
+def main():
+    en = json.loads((SRC / "i18n" / "en.json").read_text("utf-8"))
+    if DIST.exists():
+        shutil.rmtree(DIST)
+    shutil.copytree(ROOT / "static", DIST)
+    (DIST / "css").mkdir(); (DIST / "js").mkdir()
+    shutil.copy(SRC / "site.css", DIST / "css" / "site.css")
+    shutil.copy(SRC / "app.js", DIST / "js" / "app.js")
+    shutil.copy(SRC / "data.js", DIST / "js" / "data.js")
+
+    partials = {p.stem: p.read_text("utf-8") for p in (SRC / "partials").glob("*.html")}
+    partials["sprite"] = (SRC / "sprite.svg").read_text("utf-8")
+
+    for lang in LANGS:
+        missing = []
+        t = en if lang == LANGS[0] else merge(en, json.loads((SRC / "i18n" / f"{lang}.json").read_text("utf-8")), lang, missing)
+        for m in missing:
+            print(f"[{lang}] missing translation, using English: {m}")
+        # text values: plain keys are trusted authored HTML snippets (may contain <b>, <code>, <a>)
+        vals = {k: v for k, v in flat(t) if isinstance(v, str)}
+        vals.update(lang=lang, js_strings=json.dumps(t["js"], ensure_ascii=False).replace("</", "<\\/"),
+                    faq_html=faq(t["faq"]["items"]), jsonld=jsonld(t, lang),
+                    privacy_body=(SRC / "i18n" / f"privacy.{lang}.html").read_text("utf-8"), r="../")
+        # attribute-safe meta values
+        for k in [k for k in vals if k.startswith("meta.")]:
+            vals[k] = esc(vals[k])
+        out = DIST / lang
+        out.mkdir()
+        for tpl, page in PAGES.items():
+            v = dict(vals, pagefile=page, home="" if tpl == "index.html" else "./")
+            for l in LANGS:
+                v[f"alt_{l}"] = f"../{l}/{page}"
+                v[f"cur_{l}"] = ' aria-current="true"' if l == lang else ""
+            html = render((SRC / tpl).read_text("utf-8"), v, partials)
+            left = re.findall(r"\{\{[^}]*\}\}", html)
+            if left:
+                sys.exit(f"unresolved in {lang}/{tpl}: {left[:5]}")
+            (out / tpl).write_text(html, "utf-8")
+
+    (DIST / "index.html").write_text(redirect(""), "utf-8")
+    (DIST / "datenschutz.html").write_text(redirect("privacy.html"), "utf-8")
+    print("built", sorted(str(p.relative_to(DIST)) for p in DIST.rglob("*.html")))
+
+
+if __name__ == "__main__":
+    main()
