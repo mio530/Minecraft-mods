@@ -6,8 +6,7 @@
     "og_desc": "Erschaffe einen Gott. Überlebe mit ihm. Minecraft Java 1.21.11 Survival-SMP mit 14 mythischen Karten. Joine über ryzesmp.org",
     "tw_desc": "Minecraft Java 1.21.11 Survival-SMP mit 14 mythischen Karten. IP: ryzesmp.org",
     "locale": "de_DE",
-    "locale_alt": "en_US",
-    "keywords": "Minecraft server, Minecraft SMP, survival server, Minecraft 1.21.11 server, Java Edition server, mythical cards, card abilities, PvP, proximity voice chat, deutscher Minecraft Server, Minecraft Survival Server, SMP Server, ryzesmp"
+    "locale_alt": "en_US"
   },
   "nav": {
     "skip": "Zum Inhalt springen",
@@ -31,18 +30,14 @@
     "play": "Jetzt spielen",
     "open": "Menü öffnen",
     "close": "Menü schließen",
-    "copy_ip_full": "IP kopieren: ryzesmp.org",
-    "home_short": "Start",
-    "discord": "Discord",
-    "crumbs": "Brotkrümelnavigation"
+    "copy_ip_full": "IP kopieren: ryzesmp.org"
   },
   "common": {
     "server_ip": "Server-IP",
     "copy_ip": "IP kopieren",
     "join_discord": "Discord beitreten",
     "player": "Spieler",
-    "copy_link": "Link kopieren",
-    "more": "Mehr erfahren"
+    "copy_link": "Link kopieren"
   },
   "hero": {
     "pill": "Java Edition 1.21.11 · Survival-SMP",
@@ -599,71 +594,6 @@
     "keys_note": "Standard-Kartentasten, ganz ohne Mod. F ist die Minecraft-Taste „Gegenstand mit Zweithand tauschen“. Für die Karte im zweiten Slot drückst du die Taste zweimal schnell hintereinander.",
     "toast_link_copied": "Discord-Einladungslink kopiert.",
     "toast_link_fail": "Kopieren nicht möglich. Der Link lautet discord.gg/{c}"
-  },
-  "home": {
-    "eyebrow": "RyzeSMP entdecken",
-    "h2": "Alles über den Server.",
-    "lede": "Jedes Thema hat eine eigene Seite. Wähle eins aus, um mehr zu erfahren.",
-    "pv_cards": "14 Karten, jede mit einer passiven Kraft und zwei Fähigkeiten. Sieh dir an, was jede Karte kann.",
-    "pv_recipes": "Jede Karte craftest du selbst aus seltenen Items, in einem Ritual, das der ganze Server sieht. Alle Rezepte ansehen.",
-    "pv_features": "Zufallsteleport, Homes, TPA, Proximity-Voice-Chat, Endertruhe, Bestenlisten und mehr.",
-    "pv_mod": "Optionale Fabric-Mod mit einer eigenen Taste für jede Fähigkeit. Jede Karte funktioniert auch ohne sie.",
-    "pv_performance": "Starke Hardware mit viel Reserve und eine vorgenerierte Welt ohne Chunk-Lag.",
-    "pv_join": "Minecraft Java Edition 1.21.11, Server-IP ryzesmp.org. Drei Schritte und du bist drin.",
-    "pv_gallery": "Screenshots aus der Lobby.",
-    "pv_ranks": "Was jeder Rang kann, und die Serverregeln.",
-    "pv_team": "Das Team hinter RyzeSMP und wie du es erreichst.",
-    "pv_faq": "Antworten auf die häufigsten Fragen zum Server."
-  },
-  "pages": {
-    "cards": {
-      "title": "Alle 14 mythischen Karten",
-      "desc": "Alle 14 RyzeSMP-Karten mit ihrer passiven Kraft und beiden Fähigkeiten, dazu die Standardtasten. Minecraft Java 1.21.11 Survival-SMP."
-    },
-    "recipes": {
-      "title": "Kartenrezepte und Herstellung",
-      "desc": "Das Rezept jeder RyzeSMP-Karte, die Ritualdauer und wie das Craften auf dem Server funktioniert. Minecraft Java 1.21.11."
-    },
-    "features": {
-      "title": "Server-Funktionen",
-      "desc": "Komfort auf RyzeSMP: Zufallsteleport, Homes, TPA, Proximity-Voice-Chat, Endertruhe, Bestenlisten, Combat-Log und einfachere Rezepte."
-    },
-    "mod": {
-      "title": "Begleit-Mod und Kartentasten",
-      "desc": "Die Standard-Kartentasten F und Shift + F und die optionale kostenlose Fabric-Begleit-Mod für Minecraft 1.21.11 mit einer Taste pro Fähigkeit."
-    },
-    "performance": {
-      "title": "Server-Performance",
-      "desc": "So bleibt RyzeSMP flüssig: starke Hardware, Paper und Velocity und eine vorgenerierte Welt ohne Chunk-Lag."
-    },
-    "join": {
-      "title": "So trittst du bei",
-      "desc": "In weniger als einer Minute auf RyzeSMP: Minecraft Java Edition 1.21.11, Server-IP ryzesmp.org. Bedrock wird nicht unterstützt."
-    },
-    "gallery": {
-      "title": "Galerie",
-      "desc": "Screenshots aus der RyzeSMP-Lobby: Lobby-Insel, Spawn-Portal, festliche Lobby und Bestenlisten."
-    },
-    "ranks": {
-      "title": "Ränge und Regeln",
-      "desc": "Alle RyzeSMP-Ränge und was sie können, dazu die Serverregeln: Spiel fair und behandle andere gut."
-    },
-    "team": {
-      "title": "Team",
-      "desc": "Das Team hinter dem Minecraft-Server RyzeSMP. Du brauchst Hilfe, willst einen Entbannungsantrag stellen oder jemanden melden? Schreib dem Team auf Discord."
-    },
-    "discord": {
-      "title": "Discord",
-      "desc": "Tritt dem RyzeSMP-Discord bei: Server-News, Mitspieler, Meldungen und direkter Kontakt zum Team."
-    },
-    "faq": {
-      "title": "FAQ",
-      "desc": "Schnelle Antworten zum Minecraft-Server RyzeSMP: IP, Version, Karten, Mods, Lag und Hilfe."
-    },
-    "privacy": {
-      "title": "Datenschutzerklärung",
-      "desc": "Datenschutzerklärung der RyzeSMP-Website ryzesmp.org."
-    }
   },
   "nf": {
     "title": "Seite nicht gefunden",

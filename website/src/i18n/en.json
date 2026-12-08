@@ -6,8 +6,7 @@
     "og_desc": "Craft a god. Survive with it. Minecraft Java 1.21.11 survival SMP with 14 mythical cards. Join at ryzesmp.org",
     "tw_desc": "Minecraft Java 1.21.11 survival SMP with 14 mythical cards. IP: ryzesmp.org",
     "locale": "en_US",
-    "locale_alt": "de_DE",
-    "keywords": "Minecraft server, Minecraft SMP, survival server, Minecraft 1.21.11 server, Java Edition server, mythical cards, card abilities, PvP, proximity voice chat, deutscher Minecraft Server, Minecraft Survival Server, SMP Server, ryzesmp"
+    "locale_alt": "de_DE"
   },
   "nav": {
     "skip": "Skip to content",
@@ -31,18 +30,14 @@
     "play": "Play now",
     "open": "Open menu",
     "close": "Close menu",
-    "copy_ip_full": "Copy IP: ryzesmp.org",
-    "home_short": "Home",
-    "discord": "Discord",
-    "crumbs": "Breadcrumb"
+    "copy_ip_full": "Copy IP: ryzesmp.org"
   },
   "common": {
     "server_ip": "Server IP",
     "copy_ip": "Copy IP",
     "join_discord": "Join our Discord",
     "player": "player",
-    "copy_link": "Copy link",
-    "more": "Learn more"
+    "copy_link": "Copy link"
   },
   "hero": {
     "pill": "Java Edition 1.21.11 · Survival SMP",
@@ -599,71 +594,6 @@
     "keys_note": "Default card keys, no mod needed. F is Minecraft's \"Swap item with offhand\" key. For the card in your second slot, double-tap the key.",
     "toast_link_copied": "Discord invite link copied.",
     "toast_link_fail": "Could not copy. The link is discord.gg/{c}"
-  },
-  "home": {
-    "eyebrow": "Explore RyzeSMP",
-    "h2": "Everything about the server.",
-    "lede": "Every topic has its own page. Pick one to learn more.",
-    "pv_cards": "14 cards, each with a passive power and two abilities. See what every card does.",
-    "pv_recipes": "You craft every card yourself from rare items in a ritual the whole server sees. See all recipes.",
-    "pv_features": "Random teleport, homes, TPA, proximity voice chat, ender chest, leaderboards and more.",
-    "pv_mod": "Optional Fabric mod with its own key for each ability. Every card also works without it.",
-    "pv_performance": "Strong hardware with plenty of headroom and a pre-generated world without chunk lag.",
-    "pv_join": "Minecraft Java Edition 1.21.11, server IP ryzesmp.org. Three steps and you're in.",
-    "pv_gallery": "Screenshots from the lobby.",
-    "pv_ranks": "What each rank can do, and the server rules.",
-    "pv_team": "The staff team behind RyzeSMP and how to reach them.",
-    "pv_faq": "Answers to the most common questions about the server."
-  },
-  "pages": {
-    "cards": {
-      "title": "All 14 mythical cards",
-      "desc": "All 14 RyzeSMP cards with their passive power and both abilities, plus the default keys to use them. Minecraft Java 1.21.11 survival SMP."
-    },
-    "recipes": {
-      "title": "Card recipes and crafting",
-      "desc": "The crafting recipe of every RyzeSMP card, the ritual time and how crafting works on the server. Minecraft Java 1.21.11."
-    },
-    "features": {
-      "title": "Server features",
-      "desc": "Quality of life on RyzeSMP: random teleport, homes, TPA, proximity voice chat, ender chest, leaderboards, combat log and easier recipes."
-    },
-    "mod": {
-      "title": "Companion mod and card keys",
-      "desc": "The default card keys F and Shift + F, and the optional free Fabric companion mod for Minecraft 1.21.11 with one key per ability."
-    },
-    "performance": {
-      "title": "Server performance",
-      "desc": "How RyzeSMP stays smooth: strong hardware, Paper and Velocity, and a pre-generated world without chunk lag."
-    },
-    "join": {
-      "title": "How to join",
-      "desc": "Join RyzeSMP in under a minute: Minecraft Java Edition 1.21.11, server IP ryzesmp.org. Bedrock is not supported."
-    },
-    "gallery": {
-      "title": "Gallery",
-      "desc": "Screenshots from the RyzeSMP lobby: lobby island, spawn portal, festive lobby and leaderboards."
-    },
-    "ranks": {
-      "title": "Ranks and rules",
-      "desc": "All RyzeSMP ranks and what they can do, plus the server rules: play fair and treat people well."
-    },
-    "team": {
-      "title": "Staff team",
-      "desc": "The team behind the RyzeSMP Minecraft server. Need help, want to appeal or report someone? Message the team on Discord."
-    },
-    "discord": {
-      "title": "Discord",
-      "desc": "Join the RyzeSMP Discord: server news, teammates, reports and direct contact with the team."
-    },
-    "faq": {
-      "title": "FAQ",
-      "desc": "Quick answers about the RyzeSMP Minecraft server: IP, version, cards, mods, lag and getting help."
-    },
-    "privacy": {
-      "title": "Privacy policy",
-      "desc": "Privacy policy of the RyzeSMP website ryzesmp.org."
-    }
   },
   "nf": {
     "title": "Page not found",

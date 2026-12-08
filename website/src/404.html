@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+{{> head}}
+<title>{{nf.title}} | RyzeSMP</title>
+<meta name="description" content="{{nf.lede}}">
+<meta name="robots" content="noindex">
+</head>
+<body class="page-404">
+{{> sprite}}
+{{> header}}
+<main id="main">
+<section class="sec nf">
+  <div class="wrap nf-in">
+    <p class="nf-code" aria-hidden="true">404</p>
+    <h1>{{nf.h1}}</h1>
+    <p class="lede">{{nf.lede}}</p>
+    <div class="nf-actions">
+      <a class="btn btn-gold" href="{{home}}"><svg class="ic"><use href="#i-home"/></svg><span>{{nf.home}}</span></a>
+      <a class="btn btn-ghost" href="{{home}}#cards"><svg class="ic"><use href="#i-cards"/></svg><span>{{nf.cards}}</span></a>
+    </div>
+  </div>
+</section>
+</main>
+{{> footer}}
+</body>
+</html>
