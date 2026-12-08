@@ -2,13 +2,13 @@
   <div class="wrap">
     <div class="foot-top">
       <div class="foot-brand">
-        <a class="brand" href="{{home}}#top"><img src="{{r}}assets/logo.png" alt="" width="36" height="36" loading="lazy"><span>Ryze<b>SMP</b></span></a>
+        <a class="brand" href="{{u.home}}"><img src="{{r}}assets/logo.png" alt="" width="36" height="36" loading="lazy"><span>Ryze<b>SMP</b></span></a>
         <p>{{foot.tagline}}</p>
         <button type="button" class="ipchip js-copy" data-label="ryzesmp.org"><svg class="ic"><use href="#i-copy"/></svg><span>ryzesmp.org</span></button>
       </div>
-      <nav class="foot-col" aria-label="{{foot.play}}"><h4>{{foot.play}}</h4><a href="{{home}}#cards">{{nav.cards}}</a><a href="{{home}}#crafting">{{nav.crafting}}</a><a href="{{home}}#mod">{{nav.mod_long}}</a><a href="{{home}}#join">{{nav.join_long}}</a></nav>
-      <nav class="foot-col" aria-label="{{nav.community}}"><h4>{{nav.community}}</h4><a class="js-discord" href="https://discord.gg/XtWcbjguGM" target="_blank" rel="noopener">Discord</a><a href="{{home}}#staff">{{nav.staff}}</a><a href="{{home}}#ranks">{{nav.ranks}}</a><a href="{{home}}#faq">{{nav.faq}}</a></nav>
-      <nav class="foot-col" aria-label="{{foot.legal}}"><h4>{{foot.legal}}</h4><a href="privacy.html">{{foot.privacy}}</a><button type="button" class="linklike js-consent">{{foot.cookies}}</button>
+      <nav class="foot-col" aria-label="{{foot.play}}"><h4>{{foot.play}}</h4><a href="{{u.cards}}"{{ac.cards}}>{{nav.cards}}</a><a href="{{u.recipes}}"{{ac.recipes}}>{{nav.crafting}}</a><a href="{{u.features}}"{{ac.features}}>{{nav.features}}</a><a href="{{u.mod}}"{{ac.mod}}>{{nav.mod_long}}</a><a href="{{u.performance}}"{{ac.performance}}>{{nav.performance}}</a><a href="{{u.join}}"{{ac.join}}>{{nav.join_long}}</a></nav>
+      <nav class="foot-col" aria-label="{{nav.community}}"><h4>{{nav.community}}</h4><a href="{{u.discord}}"{{ac.discord}}>{{nav.discord}}</a><a href="{{u.team}}"{{ac.team}}>{{nav.staff}}</a><a href="{{u.ranks}}"{{ac.ranks}}>{{nav.ranks}}</a><a href="{{u.gallery}}"{{ac.gallery}}>{{nav.gallery}}</a><a href="{{u.faq}}"{{ac.faq}}>{{nav.faq}}</a></nav>
+      <nav class="foot-col" aria-label="{{foot.legal}}"><h4>{{foot.legal}}</h4><a href="{{u.privacy}}"{{ac.privacy}}>{{foot.privacy}}</a><button type="button" class="linklike js-consent">{{foot.cookies}}</button>
         <div class="lang lang-foot" role="group" aria-label="{{nav.lang}}"><a href="{{alt_en}}" hreflang="en" lang="en" class="js-lang" data-lang="en"{{cur_en}}>English</a><a href="{{alt_de}}" hreflang="de" lang="de" class="js-lang" data-lang="de"{{cur_de}}>Deutsch</a></div>
       </nav>
     </div>
@@ -22,9 +22,9 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="cc" id="cc" hidden role="dialog" aria-labelledby="ccTitle">
   <p class="cc-title" id="ccTitle">{{cc.title}}</p>
-  <p>{{cc.text}} <a href="privacy.html">{{cc.policy}}</a></p>
+  <p>{{cc.text}} <a href="{{u.privacy}}">{{cc.policy}}</a></p>
   <div class="cc-actions"><button type="button" class="btn btn-ghost btn-sm" id="ccReject">{{cc.reject}}</button><button type="button" class="btn btn-gold btn-sm" id="ccAccept">{{cc.accept}}</button></div>
 </div>
-<script>window.L={{js_strings}};</script>
+<script>window.L={{js_strings}};window.U={{js_urls}};</script>
 <script src="{{r}}js/data.js"></script>
 <script src="{{r}}js/app.js"></script>

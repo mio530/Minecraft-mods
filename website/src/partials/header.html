@@ -2,24 +2,25 @@
 <div class="progress" id="progress" aria-hidden="true"></div>
 <header class="nav" id="nav">
   <div class="nav-in">
-    <a class="brand" href="{{home}}#top" aria-label="{{nav.home}}">
+    <a class="brand" href="{{u.home}}" aria-label="{{nav.home}}">
       <img src="{{r}}assets/logo.png" alt="" width="36" height="36">
       <span>Ryze<b>SMP</b></span>
     </a>
     <nav class="nav-links" aria-label="{{nav.main}}">
-      <a href="{{home}}#cards">{{nav.cards}}</a>
-      <a href="{{home}}#crafting">{{nav.crafting}}</a>
-      <a href="{{home}}#features">{{nav.features}}</a>
-      <a href="{{home}}#mod">{{nav.mod}}</a>
-      <a href="{{home}}#join">{{nav.join}}</a>
+      <a href="{{u.cards}}"{{ac.cards}}>{{nav.cards}}</a>
+      <a href="{{u.recipes}}"{{ac.recipes}}>{{nav.crafting}}</a>
+      <a href="{{u.features}}"{{ac.features}}>{{nav.features}}</a>
+      <a href="{{u.mod}}"{{ac.mod}}>{{nav.mod}}</a>
+      <a href="{{u.join}}"{{ac.join}}>{{nav.join}}</a>
       <div class="dd">
-        <button type="button" class="dd-btn" aria-expanded="false" aria-controls="ddMenu">{{nav.community}} <svg class="ic"><use href="#i-down"/></svg></button>
+        <button type="button" class="dd-btn{{dd_active}}" aria-expanded="false" aria-controls="ddMenu">{{nav.community}} <svg class="ic"><use href="#i-down"/></svg></button>
         <div class="dd-menu" id="ddMenu">
-          <a href="{{home}}#gallery">{{nav.gallery}}</a>
-          <a href="{{home}}#ranks">{{nav.ranks}}</a>
-          <a href="{{home}}#staff">{{nav.staff}}</a>
-          <a href="{{home}}#performance">{{nav.performance}}</a>
-          <a href="{{home}}#faq">{{nav.faq}}</a>
+          <a href="{{u.gallery}}"{{ac.gallery}}>{{nav.gallery}}</a>
+          <a href="{{u.ranks}}"{{ac.ranks}}>{{nav.ranks}}</a>
+          <a href="{{u.team}}"{{ac.team}}>{{nav.staff}}</a>
+          <a href="{{u.performance}}"{{ac.performance}}>{{nav.performance}}</a>
+          <a href="{{u.discord}}"{{ac.discord}}>{{nav.discord}}</a>
+          <a href="{{u.faq}}"{{ac.faq}}>{{nav.faq}}</a>
         </div>
       </div>
     </nav>
@@ -36,9 +37,10 @@
 </header>
 <div class="mnav" id="mnav" hidden>
   <nav aria-label="{{nav.mobile}}">
-    <a href="{{home}}#cards">{{nav.cards}}</a><a href="{{home}}#crafting">{{nav.crafting}}</a><a href="{{home}}#features">{{nav.features}}</a><a href="{{home}}#mod">{{nav.mod_long}}</a>
-    <a href="{{home}}#performance">{{nav.performance}}</a><a href="{{home}}#join">{{nav.join_long}}</a><a href="{{home}}#gallery">{{nav.gallery}}</a><a href="{{home}}#ranks">{{nav.ranks}}</a>
-    <a href="{{home}}#staff">{{nav.staff}}</a><a href="{{home}}#faq">{{nav.faq}}</a>
+    <a href="{{u.home}}"{{ac.home}}>{{nav.home_short}}</a>
+    <a href="{{u.cards}}"{{ac.cards}}>{{nav.cards}}</a><a href="{{u.recipes}}"{{ac.recipes}}>{{nav.crafting}}</a><a href="{{u.features}}"{{ac.features}}>{{nav.features}}</a><a href="{{u.mod}}"{{ac.mod}}>{{nav.mod_long}}</a>
+    <a href="{{u.performance}}"{{ac.performance}}>{{nav.performance}}</a><a href="{{u.join}}"{{ac.join}}>{{nav.join_long}}</a><a href="{{u.gallery}}"{{ac.gallery}}>{{nav.gallery}}</a><a href="{{u.ranks}}"{{ac.ranks}}>{{nav.ranks}}</a>
+    <a href="{{u.team}}"{{ac.team}}>{{nav.staff}}</a><a href="{{u.discord}}"{{ac.discord}}>{{nav.discord}}</a><a href="{{u.faq}}"{{ac.faq}}>{{nav.faq}}</a>
   </nav>
   <div class="mnav-cta">
     <button type="button" class="btn btn-gold js-copy" data-label="{{nav.copy_ip_full}}"><svg class="ic"><use href="#i-copy"/></svg><span>{{nav.copy_ip_full}}</span></button>

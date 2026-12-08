@@ -1,0 +1,42 @@
+<section class="sec" id="performance">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow"><span>05</span>{{perf.eyebrow}}</p>
+      <{{hx}}>{{perf.h2}}</{{hx}}>
+      <p class="lede">{{perf.lede}}</p>
+    </div>
+    <div class="perf">
+      <div class="perf-main">
+        <div class="gauge" role="img" aria-label="20 TPS">
+          <svg viewBox="0 0 200 120" aria-hidden="true"><defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#f5c04a"/></linearGradient></defs><path class="g-bg" d="M20 110 A80 80 0 0 1 180 110"/><path class="g-fg" d="M20 110 A80 80 0 0 1 180 110"/></svg>
+          <div class="g-val"><b data-count="20" data-dec="1">0</b><span>TPS</span></div>
+        </div>
+        <p class="g-cap">{{perf.tps}}</p>
+        <div class="tickbar">
+          <div class="tb-head"><b>{{perf.tick}}</b><span><b data-count="0.3" data-dec="1">0</b> {{perf.tick_used}}</span></div>
+          <div class="tb-track"><div class="tb-fill" style="--w:1.2%"></div></div>
+          <div class="tb-scale"><span>0 ms</span><span>{{perf.lag}}</span></div>
+        </div>
+      </div>
+      <div class="perf-side">
+        <div class="pstat"><b><span data-count="16">0</span> GB</b><span>{{perf.ram}}</span></div>
+        <div class="pstat"><b><span data-count="4">0</span> {{perf.cores}}</b><span>{{perf.coresp}}</span></div>
+        <div class="pstat"><b>Paper</b><span>{{perf.paper}}</span></div>
+        <div class="pstat"><b>Velocity</b><span>{{perf.velocity}}</span></div>
+      </div>
+    </div>
+    <div class="pregen">
+      <div class="map" aria-hidden="true"><div class="map-sq"><div class="map-rtp"></div><div class="map-dot"></div></div></div>
+      <div>
+        <h3>{{perf.pg}}</h3>
+        <p>{{perf.pgp}}</p>
+        <ul class="pg-list">
+          <li><b>{{perf.n10k}}</b><span>{{perf.ow}}</span></li>
+          <li><b>{{perf.n10k}}</b><span>{{perf.end}}</span></li>
+          <li><b>{{perf.n5k}}</b><span>{{perf.nether}}</span></li>
+          <li><b>/rtp</b><span>{{perf.rtp}}</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

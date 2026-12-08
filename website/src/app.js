@@ -8,7 +8,10 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const fmt = (s, o) => String(s).replace(/\{(\w+)\}/g, (_, k) => o[k]);
 const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const ROOT = "../";
+const ROOT = document.documentElement.dataset.root || "../";
+const U = window.U || {};
+const slugOf = c => c.n.toLowerCase();
+const fromHash = () => { const h = decodeURIComponent(location.hash.slice(1)).toLowerCase(); return CARDS.findIndex(c => slugOf(c) === h); };
 const itemName = id => (L.items && L.items[id]) || id.split("_").map(w => w[0].toUpperCase() + w.slice(1)).join(" ");
 const icon = id => `<img class="pix" src="${ROOT}assets/icons/${id}.png" alt="${esc(itemName(id))}" data-name="${esc(itemName(id))}" width="32" height="32" loading="lazy">`;
 const art = c => `<img class="pix art" src="${ROOT}assets/cards/${c.n.toLowerCase()}.png" alt="" draggable="false" width="32" height="32">`;
@@ -66,17 +69,12 @@ document.addEventListener("keydown", e => {
 });
 
 const bar = $("#progress");
-const links = $$(".nav-links > a, .dd-menu a");
-const secs = links.map(a => { const h = a.getAttribute("href"); const i = h.indexOf("#"); return i >= 0 ? document.getElementById(h.slice(i + 1)) : null; });
 let ticking = false;
 function onScroll(){
   ticking = false;
   const h = document.documentElement, max = h.scrollHeight - h.clientHeight;
   if (bar) bar.style.transform = `scaleX(${max > 0 ? h.scrollTop / max : 0})`;
   nav.classList.toggle("scrolled", h.scrollTop > 10);
-  let cur = -1; secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top < 140) cur = i; });
-  links.forEach((a, i) => a.classList.toggle("active", i === cur));
-  if (ddBtn) ddBtn.classList.toggle("active", cur >= 5);
 }
 addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, {passive:true});
 onScroll();
@@ -108,21 +106,29 @@ function reveal(sel, step = 60){
   $$(sel).forEach((el, i) => { if (el.classList.contains("rv")) return; el.classList.add("rv"); el.style.setProperty("--rd", ((i % 8) * step) + "ms"); io ? io.observe(el) : el.classList.add("in"); });
 }
 
-/* ===================== home page only ===================== */
-const deck = $("#deck");
-if (deck) {
-  /* hero hand */
-  const hand = $("#hand");
+/* ===================== page blocks (each runs only if its element exists) ===================== */
+const cardLink = c => (U.cards || "") + "#" + slugOf(c);
+const FEATURED = ["Hades","Poseidon","Zeus","Gojo","Warden"];
+
+/* hero hand (home) */
+const hand = $("#hand");
+if (hand) {
   const fan = [[-18,-150,34],[-9,-75,9],[0,0,0],[9,75,9],[18,150,34]];
   hand.innerHTML = ["Hades","Poseidon","Zeus","Gojo","Warden"].map((name, k) => {
     const i = CARDS.findIndex(c => c.n === name), c = CARDS[i], t = txt(c);
-    return `<a class="mcard" href="#cards" data-goto="${i}" style="--hue:${c.h};--r:${fan[k][0]}deg;--x:${fan[k][1]}px;--y:${fan[k][2]}px;--d:${k*90}ms;z-index:${5-Math.abs(k-2)}" aria-label="${esc(fmt(L.goto_card,{n:c.n}))}">
+    return `<a class="mcard" href="${cardLink(c)}" style="--hue:${c.h};--r:${fan[k][0]}deg;--x:${fan[k][1]}px;--y:${fan[k][2]}px;--d:${k*90}ms;z-index:${5-Math.abs(k-2)}" aria-label="${esc(fmt(L.goto_card,{n:c.n}))}">
       <span class="mc-art">${art(c)}</span><span class="mc-name">${esc(c.n)}</span><span class="mc-role">${esc(t.r)}</span></a>`;
   }).join("");
   setTimeout(() => hand.classList.remove("dealing"), 1400);
-  hand.addEventListener("click", e => { const a = e.target.closest("[data-goto]"); if (!a) return; e.preventDefault(); pick(+a.dataset.goto, true); });
+}
 
-  /* deck */
+/* card fan in the home preview */
+const pvFan = $("#pvFan");
+if (pvFan) pvFan.innerHTML = FEATURED.map(n => { const c = CARDS.find(x => x.n === n); return `<span class="pv-card" style="--hue:${c.h}">${art(c)}</span>`; }).join("");
+
+/* cards page: deck + detail */
+const deck = $("#deck");
+if (deck) {
   deck.innerHTML = CARDS.map((c, i) => { const t = txt(c); return `<button type="button" class="mcard dcard" data-i="${i}" style="--hue:${c.h}" aria-pressed="false" aria-label="${esc(fmt(L.card_label,{n:c.n}))}">
     <span class="mc-art">${art(c)}</span><span class="mc-name">${esc(c.n)}</span><span class="mc-role">${esc(t.r)}</span></button>`; }).join("");
   const detail = $("#cardDetail");
@@ -136,24 +142,22 @@ if (deck) {
       <div class="cd-ab"><small>${esc(L.ab1_long)} <kbd class="ck">${esc(L.key1)}</kbd></small><b>${esc(t.a[0][0])}</b><span>${esc(t.a[0][1])}</span></div>
       <div class="cd-ab"><small>${esc(L.ab2_long)} <kbd class="ck">${esc(L.key2)}</kbd></small><b>${esc(t.a[1][0])}</b><span>${esc(t.a[1][1])}</span></div>
       <p class="cd-keys">${esc(L.keys_note)}</p>
-      <button type="button" class="btn btn-ghost btn-sm cd-btn" data-recipe="${i}"><span>${esc(L.see_recipe)}</span><svg class="ic"><use href="#i-arrow"/></svg></button></div>`;
+      <a class="btn btn-ghost btn-sm cd-btn" href="${esc((U.recipes || "") + "#" + slugOf(c))}"><span>${esc(L.see_recipe)}</span><svg class="ic"><use href="#i-arrow"/></svg></a></div>`;
     if (scroll) {
       const target = innerWidth < 1000 ? detail : deck.querySelector(`[data-i="${i}"]`);
       target.scrollIntoView({behavior: RM ? "auto" : "smooth", block: "center"});
     }
   }
-  deck.addEventListener("click", e => { const b = e.target.closest(".dcard"); if (b) pick(+b.dataset.i, innerWidth < 1000); });
-  detail.addEventListener("click", e => {
-    const r = e.target.closest("[data-recipe]"); if (!r) return;
-    selectCard(+r.dataset.recipe); $("#crafting").scrollIntoView({behavior: RM ? "auto" : "smooth"});
-  });
+  deck.addEventListener("click", e => { const b = e.target.closest(".dcard"); if (b) { pick(+b.dataset.i, innerWidth < 1000); history.replaceState(null, "", "#" + slugOf(CARDS[+b.dataset.i])); } });
   let last = 0;
   $("#drawBtn").addEventListener("click", () => {
     let i; do { i = Math.floor(Math.random() * CARDS.length); } while (i === last); last = i;
     const b = deck.querySelector(`[data-i="${i}"]`); b.classList.remove("drawn"); void b.offsetWidth; b.classList.add("drawn");
-    pick(i, true);
+    pick(i, true); history.replaceState(null, "", "#" + slugOf(CARDS[i]));
   });
-  pick(0, false);
+  const hi = fromHash();
+  pick(hi < 0 ? 0 : hi, hi >= 0 && innerWidth < 1000);
+  addEventListener("hashchange", () => { const k = fromHash(); if (k >= 0) pick(k, true); });
 
   /* card tilt */
   if (!RM && matchMedia("(hover:hover)").matches) {
@@ -165,9 +169,11 @@ if (deck) {
     });
     deck.addEventListener("pointerout", e => { const c = e.target.closest(".dcard"); if (c && !c.contains(e.relatedTarget)) c.style.transform = ""; });
   }
+}
 
-  /* crafting */
-  const picker = $("#picker");
+/* recipes page */
+const picker = $("#picker");
+if (picker) {
   picker.innerHTML = CARDS.map((c, i) => `<button type="button" class="pick" role="tab" aria-selected="false" data-i="${i}" style="--hue:${c.h}">${art(c)}<span>${esc(c.n)}</span></button>`).join("");
   function selectCard(i){
     const c = CARDS[i], t = txt(c), rec = c.rec.split(",");
@@ -184,29 +190,37 @@ if (deck) {
     const count = {}; rec.forEach(id => count[id] = (count[id] || 0) + 1);
     $("#legend").innerHTML = Object.entries(count).map(([id, n]) => `<li>${icon(id)}<span>${esc(itemName(id))}</span><em>${n}×</em></li>`).join("");
   }
-  picker.addEventListener("click", e => { const b = e.target.closest(".pick"); if (b) selectCard(+b.dataset.i); });
+  picker.addEventListener("click", e => { const b = e.target.closest(".pick"); if (b) { selectCard(+b.dataset.i); history.replaceState(null, "", "#" + slugOf(CARDS[+b.dataset.i])); } });
   picker.addEventListener("keydown", e => {
     if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
     const cur = $$(".pick", picker).findIndex(p => p.getAttribute("aria-selected") === "true");
     const n = (cur + (e.key === "ArrowRight" ? 1 : -1) + CARDS.length) % CARDS.length;
-    selectCard(n); picker.querySelector(`[data-i="${n}"]`).focus();
+    selectCard(n); picker.querySelector(`[data-i="${n}"]`).focus(); history.replaceState(null, "", "#" + slugOf(CARDS[n]));
   });
-  selectCard(0);
+  const ri = fromHash();
+  selectCard(ri < 0 ? 0 : ri);
+  if (ri >= 0) $(".craft").scrollIntoView({block: "center"});
+  addEventListener("hashchange", () => { const k = fromHash(); if (k >= 0) selectCard(k); });
+}
 
-  /* easy recipes */
+{
+  /* easy recipes (features page) */
   $$(".g3s").forEach(g => g.innerHTML = g.dataset.r.split(",").map(id => `<div class="slot">${id === "0" ? "" : icon(id)}</div>`).join(""));
   $$("img[data-i]").forEach(im => { im.src = `${ROOT}assets/icons/${im.dataset.i}.png`; im.dataset.name = itemName(im.dataset.i); im.alt = im.dataset.name; });
 
   /* minecraft-style tooltip */
   const tip = $("#tip");
-  if (matchMedia("(hover:hover)").matches) document.addEventListener("pointermove", e => {
+  if (tip && matchMedia("(hover:hover)").matches) document.addEventListener("pointermove", e => {
     const t = e.target.closest && e.target.closest("[data-name]");
     if (!t) { tip.classList.remove("show"); return; }
     tip.textContent = t.dataset.name; tip.classList.add("show");
     tip.style.transform = `translate(${Math.min(e.clientX + 14, innerWidth - tip.offsetWidth - 8)}px, ${e.clientY - 38}px)`;
   }, {passive:true});
 
-  /* ranks + rules */
+}
+
+/* ranks + rules page */
+if ($("#rankList")) {
   $("#rankList").innerHTML = RANKS.map(r => {
     const d = (L.ranks && L.ranks[r.t]) || [r.t, "", []];
     return `<details class="rank" style="--rc:${r.c}"><summary><span class="tag">[${esc(d[0])}]</span><p>${esc(d[1])}</p><svg class="ic"><use href="#i-down"/></svg></summary>
@@ -215,8 +229,12 @@ if (deck) {
   let rn = 0;
   $("#ruleList").innerHTML = (L.rules || []).map(([title, items]) => `<div class="rgroup"><h4>${esc(title)}</h4><ol start="${rn + 1}">${items.map(x => { rn++; return `<li>${esc(x)}</li>`; }).join("")}</ol></div>`).join("");
 
-  /* gallery lightbox */
-  const shots = $$(".shot"), lb = $("#lb"), lbImg = $("#lbImg"), lbCap = $("#lbCap");
+}
+
+/* gallery lightbox */
+const lb = $("#lb");
+if (lb) {
+  const shots = $$(".shot"), lbImg = $("#lbImg"), lbCap = $("#lbCap");
   let cur = 0;
   function showShot(i){ cur = (i + shots.length) % shots.length; const s = shots[cur], im = s.querySelector("img"); lbImg.src = im.src; lbImg.alt = im.alt; lbCap.innerHTML = s.querySelector(".cap").innerHTML; }
   shots.forEach((s, i) => s.addEventListener("click", () => { showShot(i); lb.showModal(); }));
@@ -225,15 +243,19 @@ if (deck) {
   $("#lbClose").onclick = () => lb.close();
   lb.addEventListener("click", e => { if (e.target === lb) lb.close(); });
   lb.addEventListener("keydown", e => { if (e.key === "ArrowLeft") showShot(cur - 1); if (e.key === "ArrowRight") showShot(cur + 1); });
+}
 
-  /* live data after consent */
-  OPT.push(() => {
+/* live data after consent: discord count (home, discord page) + server status (home) */
+if ($("#discordCount")) OPT.push(() => {
     fetch("/x/discord").then(r => r.ok ? r.json() : null).then(j => {
       if (!j || !j.approximate_member_count) return;
       const el = $("#discordCount");
       el.textContent = fmt(L.discord_count, {m: j.approximate_member_count.toLocaleString(LANG), o: j.approximate_presence_count.toLocaleString(LANG)});
       el.hidden = false;
     }).catch(() => {});
+});
+if ($("#statusText")) {
+  OPT.push(() => {
     const dot = $("#statusDot"), st = $("#statusText");
     fetch("/x/status").then(r => { if (!r.ok) throw 0; return r.json(); }).then(j => {
       if (j.online) { const n = (j.players && j.players.online) || 0; dot.className = "dot on"; st.textContent = n === 1 ? L.online_1 : fmt(L.online_n, {n: n.toLocaleString(LANG)}); }
@@ -241,8 +263,10 @@ if (deck) {
     }).catch(() => { st.textContent = L.unavailable; });
   });
   DENY.push(() => { $("#statusText").textContent = L.denied; });
+}
 
-  /* staff (synced from Discord via /staff.json) */
+/* team page (synced from Discord via /staff.json) */
+if ($("#staffList")) {
   let NPCS = [];
   const normRole = r => String(r || "").toLowerCase().replace(/[^a-z]/g, "");
   const mcOf = m => m.mc || MC_NAMES[m.name.trim().toLowerCase()] || MC_NAMES[(m.username || "").trim().toLowerCase()] || m.name;
@@ -289,8 +313,10 @@ if (deck) {
       renderStaff(j.members); $("#staffSync").hidden = false;
     }).catch(() => {});
   });
+}
 
-  /* count-up + gauge */
+/* performance page: count-up + gauge */
+if ($(".perf, .pregen")) {
   const perfIO = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return;
     e.target.classList.add("go"); perfIO.unobserve(e.target);
@@ -301,9 +327,11 @@ if (deck) {
     });
   }), {threshold: .3});
   $$(".perf, .pregen").forEach(el => perfIO.observe(el));
+}
 
-  /* keyboard demo while visible */
-  if (!RM) {
+if (!RM) {
+  /* mod page: keyboard demo while visible */
+  if ($(".kb")) {
     const seq = ["R","V","G","B"], keyEls = Object.fromEntries($$(".key.on").map(k => [k.textContent, k])), binds = $$(".bind");
     let ki = 0, timer = null;
     new IntersectionObserver(es => es.forEach(e => {
@@ -313,31 +341,34 @@ if (deck) {
       }, 1100);
       if (!e.isIntersecting && timer) { clearInterval(timer); timer = null; }
     })).observe($(".kb"));
+  }
 
-    /* hero parallax */
-    const hero = $(".hero");
-    if (matchMedia("(hover:hover)").matches) {
+  /* hero parallax (home) */
+  const hero = $(".hero");
+  if (hero && hand && matchMedia("(hover:hover)").matches) {
       hero.addEventListener("pointermove", e => {
         const r = hero.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
         hand.style.transform = `translate(${x * -16}px, ${y * -10}px) rotate(${x * 2}deg)`;
         hero.style.setProperty("--px", x); hero.style.setProperty("--py", y);
       });
       hero.addEventListener("pointerleave", () => { hand.style.transform = ""; });
-    }
-    snow();
   }
+  snow();
+}
 
+{
   reveal(".sec-head", 0); reveal(".dcard", 40); reveal(".tile", 60); reveal(".step", 100); reveal(".how li", 100);
   reveal(".cmd", 40); reveal(".shot", 80); reveal(".rank", 40); reveal(".rgroup", 80); reveal(".pstat", 80);
   reveal(".fact", 80); reveal(".install li", 80); reveal(".faq details", 50);
   reveal(".mcgui, .craft-info, .kb-card, .perf-main, .pregen, .easy, .cta-card, .join-card, .mod-dl", 0);
+  reveal(".pv", 50);
 }
 
 consentInit();
 
 /* ---------- light snow in the hero only (pauses off-screen / hidden tab) ---------- */
 function snow(){
-  const cv = $("#snow"); if (!cv) return;
+  const cv = $("#snow"); if (!cv || !$(".hero")) return;
   const cx = cv.getContext("2d"), hero = $(".hero");
   const mobile = innerWidth < 760, DPR = Math.min(mobile ? 1.5 : 2, devicePixelRatio || 1);
   let W, H, F = [], visible = true, raf = 0, last = 0;
