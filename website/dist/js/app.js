@@ -265,7 +265,7 @@ if (deck) {
   function renderStaff(list){
     const idx = r => { const i = ROLE_ORDER.indexOf(r); return i < 0 ? 99 : i; };
     const rank = m => Math.min(...m.roles.map(idx));
-    list = list.filter(m => m.roles && m.roles.length).sort((a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name));
+    list = list.map(m => ({...m, roles: (m.roles || []).filter(r => r !== "Jr. Helper")})).filter(m => m.roles.length).sort((a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name));
     $("#staffList").innerHTML = list.map(m => {
       const roles = m.roles.slice().sort((a, b) => idx(a) - idx(b));
       const mcName = mcOf(m), mc = encodeURIComponent(mcName);

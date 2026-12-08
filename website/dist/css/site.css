@@ -402,7 +402,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 
 /* ===== staff ===== */
 .sync{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute);padding:8px 12px;border-radius:99px;border:1px solid var(--line)}
-.staff{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.staff{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
 .member{--rc:#f5c04a;padding:18px 16px 20px;border-radius:var(--r);text-align:center;border:1px solid var(--line);background:radial-gradient(90% 60% at 50% 0%,color-mix(in srgb,var(--rc) 22%,transparent),transparent 75%),var(--card);transition:transform .4s var(--ease),border-color .3s}
 .member:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--rc) 50%,transparent)}
 .member.rv.in{transition:opacity .8s var(--ease) var(--rd,0ms),transform .4s var(--ease),border-color .3s}
@@ -573,3 +573,4 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   .lang a{padding:6px 8px}
 }
 html[lang="de"] .hero h1{font-size:clamp(30px,3.7vw,56px)}
+@media(max-width:760px){.staff{grid-template-columns:repeat(2,1fr);gap:12px}}

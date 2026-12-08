@@ -36,7 +36,5 @@ const STAFF_FALLBACK = [
   {name:"Cooper3979", username:"cooper3979", roles:["Co-Owner"]},
   {name:"999", username:"chiamomox", roles:["Moderator"]},
   {name:"FakeBooster007", username:"fakebooster007.", roles:["Moderator"]},
-  {name:"meow", username:"meow037755", roles:["Helper"]},
-  {name:"XXLmeister", username:"_xxlmeister", roles:["Jr. Helper"]},
-  {name:"Akari Watanbe and yuri good boy",username:"mommyonsteroids", roles:["Jr. Helper"]}
+  {name:"meow", username:"meow037755", roles:["Helper"]}
 ];
