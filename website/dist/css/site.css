@@ -191,6 +191,8 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 .cd-ab small{display:block;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
 .cd-ab b{display:block;margin:4px 0 2px;font-size:17px}
 .cd-ab span{font-size:15px;color:var(--mute)}
+.cd-ab .ck{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:6px;font:700 11px/1.5 var(--fb,inherit);letter-spacing:.04em;text-transform:none;color:var(--gold);background:color-mix(in srgb,var(--gold) 12%,transparent);border:1px solid color-mix(in srgb,var(--gold) 40%,transparent);vertical-align:1px}
+.cd-keys{margin:2px 0 16px;padding:10px 12px;border-radius:10px;font-size:13px;line-height:1.5;color:var(--dim);background:rgba(255,255,255,.03);border:1px solid var(--line)}
 .cd-ab.passive small{color:var(--hue)}
 .cd-btn{margin-top:10px;width:100%}
 

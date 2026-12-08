@@ -125,7 +125,7 @@
   "mod": {
     "eyebrow": "Companion mod",
     "h2": "Cast abilities with one key.",
-    "lede": "Typing /ability in the middle of a fight is slow. Our free companion mod puts your card abilities on keybinds, so you can use them instantly.",
+    "lede": "Every card works without a mod: F and Shift + F are the default card keys. Our free companion mod adds its own key for each of the four abilities, so you don't need to double-tap.",
     "download": "Download the mod",
     "for": "For Fabric, Minecraft 1.21.11",
     "size": "File size 4 KB",
@@ -137,10 +137,10 @@
     "i3p": "Put Fabric API and our mod into your <code>.minecraft/mods</code> folder.",
     "i4": "Start and join",
     "i4p": "Launch the Fabric profile and join ryzesmp.org. The keys work right away.",
-    "optional": "The mod is optional. You can play without it and use /ability instead.",
+    "optional": "The mod is optional. Without it you use the default card keys: F for ability 1 and Shift + F for ability 2 (double-tap for your second card), or /ability.",
     "ab": "Ability",
     "same": "same as",
-    "keys": "These are the default keys. Change them anytime under Options, then Controls, then Key Binds.",
+    "keys": "These keys only apply with the mod installed. You can change them under Options, then Controls, then Key Binds.",
     "k_y": "Y",
     "k_z": "Z"
   },
@@ -226,7 +226,7 @@
       ],
       [
         "Do I need mods to play?",
-        "No. A vanilla Java client works. The server resource pack is required and adds the card textures. An optional Fabric companion mod puts card abilities on keybinds, and Simple Voice Chat adds proximity voice chat."
+        "No. A vanilla Java client works. The server resource pack is required and adds the card textures. Card abilities work with the default keys F and Shift + F. An optional Fabric companion mod adds extra keybinds, and Simple Voice Chat adds proximity voice chat."
       ],
       [
         "Does the server lag?",
@@ -278,8 +278,8 @@
     "passive": "Passive",
     "passive_long": "Passive, always active",
     "ability": "Ability",
-    "ab1_long": "Ability 1, key R with the mod",
-    "ab2_long": "Ability 2, key V with the mod",
+    "ab1_long": "Ability 1",
+    "ab2_long": "Ability 2",
     "see_recipe": "See the recipe",
     "card_label": "{n} card. Show powers",
     "goto_card": "See the {n} card",
@@ -587,6 +587,9 @@
       "wind_charge": "Wind Charge",
       "wither_rose": "Wither Rose",
       "wither_skeleton_skull": "Wither Skeleton Skull"
-    }
+    },
+    "key1": "F",
+    "key2": "Shift + F",
+    "keys_note": "Default card keys, no mod needed. F is Minecraft's \"Swap item with offhand\" key. For the card in your second slot, double-tap the key."
   }
 }

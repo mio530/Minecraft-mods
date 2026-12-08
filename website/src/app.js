@@ -132,8 +132,9 @@ if (deck) {
     detail.innerHTML = `<div class="cd-in">
       <div class="cd-head"><span class="cd-art">${art(c)}</span><div><h3>${esc(c.n)}</h3><p>${esc(t.r)}</p></div></div>
       <div class="cd-ab passive"><small>${esc(L.passive_long)}</small><b>${esc(t.p[0])}</b><span>${esc(t.p[1])}</span></div>
-      <div class="cd-ab"><small>${esc(L.ab1_long)}</small><b>${esc(t.a[0][0])}</b><span>${esc(t.a[0][1])}</span></div>
-      <div class="cd-ab"><small>${esc(L.ab2_long)}</small><b>${esc(t.a[1][0])}</b><span>${esc(t.a[1][1])}</span></div>
+      <div class="cd-ab"><small>${esc(L.ab1_long)} <kbd class="ck">${esc(L.key1)}</kbd></small><b>${esc(t.a[0][0])}</b><span>${esc(t.a[0][1])}</span></div>
+      <div class="cd-ab"><small>${esc(L.ab2_long)} <kbd class="ck">${esc(L.key2)}</kbd></small><b>${esc(t.a[1][0])}</b><span>${esc(t.a[1][1])}</span></div>
+      <p class="cd-keys">${esc(L.keys_note)}</p>
       <button type="button" class="btn btn-ghost btn-sm cd-btn" data-recipe="${i}"><span>${esc(L.see_recipe)}</span><svg class="ic"><use href="#i-arrow"/></svg></button></div>`;
     if (scroll) {
       const target = innerWidth < 1000 ? detail : deck.querySelector(`[data-i="${i}"]`);

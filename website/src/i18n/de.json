@@ -125,7 +125,7 @@
   "mod": {
     "eyebrow": "Begleit-Mod",
     "h2": "Fähigkeiten mit einer Taste.",
-    "lede": "Mitten im Kampf /ability zu tippen ist langsam. Unsere kostenlose Begleit-Mod legt deine Kartenfähigkeiten auf Tasten, damit du sie sofort einsetzen kannst.",
+    "lede": "Jede Karte funktioniert ohne Mod: F und Shift + F sind die Standard-Kartentasten. Unsere kostenlose Begleit-Mod gibt jeder der vier Fähigkeiten eine eigene Taste, sodass du nicht doppelt drücken musst.",
     "download": "Mod herunterladen",
     "for": "Für Fabric, Minecraft 1.21.11",
     "size": "Dateigröße 4 KB",
@@ -137,10 +137,10 @@
     "i3p": "Lege die Fabric API und unsere Mod in deinen Ordner <code>.minecraft/mods</code>.",
     "i4": "Starten und joinen",
     "i4p": "Starte das Fabric-Profil und verbinde dich mit ryzesmp.org. Die Tasten funktionieren sofort.",
-    "optional": "Die Mod ist optional. Du kannst auch ohne sie spielen und stattdessen /ability nutzen.",
+    "optional": "Die Mod ist optional. Ohne sie nutzt du die Standard-Kartentasten: F für Fähigkeit 1 und Shift + F für Fähigkeit 2 (zweimal schnell drücken für deine zweite Karte) oder /ability.",
     "ab": "Fähigkeit",
     "same": "wie",
-    "keys": "Das sind die Standardtasten. Du kannst sie jederzeit unter Optionen, Steuerung, Tastenbelegung ändern.",
+    "keys": "Diese Tasten gelten nur mit installierter Mod. Du kannst sie unter Optionen, Steuerung, Tastenbelegung ändern.",
     "k_y": "Z",
     "k_z": "Y"
   },
@@ -226,7 +226,7 @@
       ],
       [
         "Brauche ich Mods zum Spielen?",
-        "Nein. Ein Vanilla-Java-Client reicht. Das Server-Ressourcenpaket ist erforderlich und fügt die Kartentexturen hinzu. Eine optionale Fabric-Begleit-Mod legt die Kartenfähigkeiten auf Tasten, und Simple Voice Chat ergänzt den Proximity-Voice-Chat."
+        "Nein. Ein Vanilla-Java-Client reicht. Das Server-Ressourcenpaket ist erforderlich und fügt die Kartentexturen hinzu. Kartenfähigkeiten funktionieren mit den Standardtasten F und Shift + F. Eine optionale Fabric-Begleit-Mod ergänzt zusätzliche Tasten, und Simple Voice Chat ergänzt den Proximity-Voice-Chat."
       ],
       [
         "Laggt der Server?",
@@ -278,8 +278,8 @@
     "passive": "Passiv",
     "passive_long": "Passiv, immer aktiv",
     "ability": "Fähigkeit",
-    "ab1_long": "Fähigkeit 1, Taste R mit der Mod",
-    "ab2_long": "Fähigkeit 2, Taste V mit der Mod",
+    "ab1_long": "Fähigkeit 1",
+    "ab2_long": "Fähigkeit 2",
     "see_recipe": "Rezept ansehen",
     "card_label": "Karte {n}. Kräfte anzeigen",
     "goto_card": "Karte {n} ansehen",
@@ -587,6 +587,9 @@
       "wind_charge": "Windkugel",
       "wither_rose": "Wither-Rose",
       "wither_skeleton_skull": "Witherskelettschädel"
-    }
+    },
+    "key1": "F",
+    "key2": "Shift + F",
+    "keys_note": "Standard-Kartentasten, ganz ohne Mod. F ist die Minecraft-Taste „Gegenstand mit Zweithand tauschen“. Für die Karte im zweiten Slot drückst du die Taste zweimal schnell hintereinander."
   }
 }
