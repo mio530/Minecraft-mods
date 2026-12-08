@@ -25,10 +25,11 @@ $$(".js-discord").forEach(a => a.href = "https://discord.gg/" + DISCORD_INVITE);
 const toast = $("#toast");
 function showToast(m){ if (!toast) return; toast.textContent = m; toast.classList.add("show"); clearTimeout(showToast.t); showToast.t = setTimeout(() => toast.classList.remove("show"), 2600); }
 $$(".js-copy").forEach(b => b.addEventListener("click", async () => {
+  const isLink = b.dataset.copy === "discord", value = isLink ? "https://discord.gg/" + DISCORD_INVITE : SERVER_IP;
   let ok = true;
-  try { await navigator.clipboard.writeText(SERVER_IP); }
+  try { await navigator.clipboard.writeText(value); }
   catch (e) {
-    const t = document.createElement("textarea"); t.value = SERVER_IP; t.setAttribute("readonly", ""); t.style.position = "fixed"; t.style.opacity = "0";
+    const t = document.createElement("textarea"); t.value = value; t.setAttribute("readonly", ""); t.style.position = "fixed"; t.style.opacity = "0";
     document.body.appendChild(t); t.select(); try { ok = document.execCommand("copy"); } catch (e2) { ok = false; } t.remove();
   }
   const span = b.querySelector("span"), use = b.querySelector("use");
@@ -36,7 +37,7 @@ $$(".js-copy").forEach(b => b.addEventListener("click", async () => {
     b.classList.add("copied"); if (span) span.textContent = L.copied; if (use) use.setAttribute("href", "#i-check");
     setTimeout(() => { b.classList.remove("copied"); if (span) span.textContent = b.dataset.label; if (use) use.setAttribute("href", "#i-copy"); }, 2000);
   }
-  showToast(ok ? L.toast_copied : L.toast_copy_fail);
+  showToast(isLink ? (ok ? L.toast_link_copied : fmt(L.toast_link_fail, {c: DISCORD_INVITE})) : (ok ? L.toast_copied : L.toast_copy_fail));
 }));
 
 /* ---------- nav: mobile menu, dropdown, scroll state ---------- */

@@ -36,7 +36,8 @@
     "server_ip": "Server-IP",
     "copy_ip": "IP kopieren",
     "join_discord": "Discord beitreten",
-    "player": "Spieler"
+    "player": "Spieler",
+    "copy_link": "Link kopieren"
   },
   "hero": {
     "pill": "Java Edition 1.21.11 · Survival-SMP",
@@ -590,6 +591,8 @@
     },
     "key1": "F",
     "key2": "Shift + F",
-    "keys_note": "Standard-Kartentasten, ganz ohne Mod. F ist die Minecraft-Taste „Gegenstand mit Zweithand tauschen“. Für die Karte im zweiten Slot drückst du die Taste zweimal schnell hintereinander."
+    "keys_note": "Standard-Kartentasten, ganz ohne Mod. F ist die Minecraft-Taste „Gegenstand mit Zweithand tauschen“. Für die Karte im zweiten Slot drückst du die Taste zweimal schnell hintereinander.",
+    "toast_link_copied": "Discord-Einladungslink kopiert.",
+    "toast_link_fail": "Kopieren nicht möglich. Der Link lautet discord.gg/{c}"
   }
 }

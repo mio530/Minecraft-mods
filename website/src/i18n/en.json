@@ -36,7 +36,8 @@
     "server_ip": "Server IP",
     "copy_ip": "Copy IP",
     "join_discord": "Join our Discord",
-    "player": "player"
+    "player": "player",
+    "copy_link": "Copy link"
   },
   "hero": {
     "pill": "Java Edition 1.21.11 · Survival SMP",
@@ -590,6 +591,8 @@
     },
     "key1": "F",
     "key2": "Shift + F",
-    "keys_note": "Default card keys, no mod needed. F is Minecraft's \"Swap item with offhand\" key. For the card in your second slot, double-tap the key."
+    "keys_note": "Default card keys, no mod needed. F is Minecraft's \"Swap item with offhand\" key. For the card in your second slot, double-tap the key.",
+    "toast_link_copied": "Discord invite link copied.",
+    "toast_link_fail": "Could not copy. The link is discord.gg/{c}"
   }
 }
