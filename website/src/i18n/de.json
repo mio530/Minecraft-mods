@@ -293,20 +293,20 @@
       "Zeus": [
         "Gott des Blitzes",
         "Elektrische Präsenz",
-        "Verursacht bei jedem Treffer zusätzlichen Nahkampfschaden.",
-        "Donnerschlag",
-        "Ruft einen Blitz auf den Gegner, den du anvisierst.",
+        "10 % Chance, bei einem Nahkampftreffer einen Blitz auf das Ziel herabzurufen (2 Herzen).",
         "Göttersturm",
-        "Beschwört einen Sturm, der alle Gegner in der Nähe trifft."
+        "Beschwört einen Sturm um dich herum (400 Blöcke) für 20 s; solange er tobt, ruft jeder deiner Treffer einen Blitz herab (0,5 Herz).",
+        "Zeus' Feuerball",
+        "Schleudert einen Feuerball; seine Explosion trifft Gegner in der Nähe mit bis zu 3,5 Herzen. Beschädigt keine Blöcke."
       ],
       "Poseidon": [
         "Herrscher der Meere",
         "Gezeitenkraft",
-        "Dauerhaft Gunst des Delfins im Wasser.",
+        "Dauerhafte Gunst des Delfins.",
+        "Dreizack-Sturm",
+        "Schleudere dich wie ein geworfener Dreizack durch die Luft – funktioniert überall, kein Wasser nötig. Kurze Fallimmunität.",
         "Flutwelle",
-        "Schleudert eine Welle, die Gegner zurückstößt.",
-        "Gezeitensog",
-        "Zieht Gegner in der Nähe zu dir."
+        "Schicke eine riesige Welle ~20 Blöcke nach vorne, die Gegner zurückstößt (2 Herzen)."
       ],
       "Hades": [
         "Herr der Seelen",
@@ -337,12 +337,12 @@
       ],
       "Warden": [
         "Macht der Tiefen Dunkelheit",
-        "Körper der Tiefe",
+        "Körper der Tiefen Dunkelheit",
         "Gewährt Resistenz und sendet Dunkelheit-Impulse auf Gegner.",
-        "Schallschlag",
-        "Eine Schallexplosion, die Rüstung durchdringt.",
-        "Wächtersinn",
-        "Spürt Spieler in der Nähe auf und macht sie sichtbar."
+        "Schallknall",
+        "Ein Schallstoß, der Rüstung durchdringt (3 Herzen).",
+        "Warden-Sinn",
+        "Spürt Spieler in der Nähe auf und enthüllt sie."
       ],
       "Wither": [
         "Bote des Verfalls",
@@ -358,9 +358,9 @@
         "Der Zeit voraus",
         "Dauerhaft Schnelligkeit I.",
         "Zeitrücklauf",
-        "Setzt dich auf eine frühere Position und Gesundheit zurück.",
+        "Springe dorthin zurück, wo du vor ~4 s warst, und heile auf die damalige Gesundheit (nie weniger).",
         "Zeitsperre",
-        "Friert ein Ziel an Ort und Stelle ein."
+        "Friert alle Gegner im Umkreis von 10 Blöcken ein, verlangsamt und schwächt sie und verursacht 2 Herzen Schaden."
       ],
       "Hermes": [
         "Gott der Geschwindigkeit",
@@ -400,12 +400,12 @@
       ],
       "Glitch": [
         "Realitätsbrecher",
-        "Gravitative Instabilität",
-        "Verzerrt die Bewegung um Gegner herum.",
-        "Gravitationsstoß",
-        "Stößt Gegner mit einer Verzerrung weg.",
-        "Schwarzes Loch",
-        "Lässt den Raum zu einem Wirbel zusammenstürzen."
+        "Instabile Realität",
+        "Jeder 4. Treffer verzerrt das Ziel mit einer zufälligen Störung (Langsamkeit, Schweben, Übelkeit oder ein kurzer Teleport).",
+        "Glitch-Dash",
+        "Teleportiere dich 12 Blöcke in Blickrichtung; Gegner im Umkreis von 4 Blöcken um deinen Landepunkt werden geblendet und verlangsamt.",
+        "Systemabsturz",
+        "Entfessle ~6 s lang ein Glitch-Feld um dich; Gegner in der Nähe erleiden zufällige Effekte (bis zu 1 Herz)."
       ],
       "Haste": [
         "Meisterminer",

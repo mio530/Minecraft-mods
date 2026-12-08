@@ -293,20 +293,20 @@
       "Zeus": [
         "God of Lightning",
         "Electric Presence",
-        "Deals bonus melee damage with every hit.",
-        "Thunder Strike",
-        "Calls lightning onto the enemy you aim at.",
+        "10% chance on a melee hit to call lightning onto the target (2 hearts).",
         "God Storm",
-        "Summons a storm that strikes all nearby foes."
+        "Summons a storm around you (400 blocks) for 20s; while it rages, each of your hits calls lightning (0.5 heart).",
+        "Zeus's Fireball",
+        "Launches a fireball; its blast strikes nearby foes for up to 3.5 hearts. Harms no blocks."
       ],
       "Poseidon": [
         "Ruler of the Seas",
         "Tidal Force",
-        "Permanent Dolphin's Grace in water.",
-        "Water Surge",
-        "Blasts a wave that knocks enemies back.",
-        "Tidal Pull",
-        "Drags nearby enemies toward you."
+        "Permanent Dolphin's Grace.",
+        "Trident Rush",
+        "Hurl yourself through the air like a thrown trident - works anywhere, no water needed. Brief fall immunity.",
+        "Tidal Wave",
+        "Send a huge wave ~20 blocks forward that knocks enemies back (2 hearts)."
       ],
       "Hades": [
         "Lord of Souls",
@@ -340,7 +340,7 @@
         "Deep Dark Body",
         "Grants Resistance and pulses Darkness onto foes.",
         "Sonic Boom",
-        "A sonic blast that pierces armor.",
+        "A sonic blast that pierces armour (3 hearts).",
         "Warden Sense",
         "Senses and reveals nearby players."
       ],
@@ -358,9 +358,9 @@
         "Ahead of Time",
         "Permanent Speed I.",
         "Temporal Rewind",
-        "Rewinds you to a recent position and health.",
+        "Snap back to where you were ~4s ago and heal to that health (never lower).",
         "Time Lock",
-        "Freezes a target in place."
+        "Freezes, slows and weakens all enemies within 10 blocks and deals 2 hearts."
       ],
       "Hermes": [
         "God of Speed",
@@ -400,12 +400,12 @@
       ],
       "Glitch": [
         "Reality Breaker",
-        "Gravitational Instability",
-        "Distorts movement around enemies.",
-        "Gravity Push",
-        "Shoves enemies away with a distortion.",
-        "Black Hole",
-        "Collapses space into a vortex."
+        "Unstable Reality",
+        "Every 4th hit glitches the target with a random distortion (slow, levitate, nausea or a short teleport).",
+        "Glitch Dash",
+        "Blink 12 blocks where you look; enemies within 4 blocks of your landing are blinded and slowed.",
+        "System Crash",
+        "Unleash a glitch field around you for ~6s; nearby enemies suffer random effects (up to 1 heart)."
       ],
       "Haste": [
         "Master Miner",
