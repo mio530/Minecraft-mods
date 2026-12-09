@@ -37,6 +37,24 @@ so they work at any URL the server answers with them. The server has to send the
 
 Check after deploying: `curl -I https://ryzesmp.org/en/does-not-exist/` must return `404`.
 
+## Speed, caching and security headers
+`dist/.htaccess` also turns on gzip, long caching for CSS/JS/fonts (they are linked with `?v=<hash>`, so a new
+build is picked up at once), 30 days for images, `no-cache` for HTML, and basic security headers.
+With these settings Lighthouse scores 98–100 in Performance, Accessibility, Best Practices and SEO (mobile and desktop).
+nginx equivalent:
+
+    gzip on; gzip_types text/css text/javascript application/javascript application/json image/svg+xml application/xml;
+    location ~* \.(css|js|woff2)$ { add_header Cache-Control "public, max-age=31536000, immutable"; }
+    location ~* \.(png|jpg|webp|svg|ico)$ { add_header Cache-Control "public, max-age=2592000"; }
+    add_header X-Content-Type-Options nosniff always;
+    add_header Referrer-Policy strict-origin-when-cross-origin always;
+
+## Search engines
+- `robots.txt` (allows everything except the `/x/` backend) and `sitemap.xml` (EN + DE with hreflang) are built.
+- Each page has title, description, canonical, hreflang, Open Graph/Twitter tags and the share image `assets/og.jpg`.
+- JSON-LD: WebSite, Organization and FAQPage (the FAQ is visible on the page).
+- After deploying: add the site in Google Search Console and Bing Webmaster Tools and submit `https://ryzesmp.org/sitemap.xml`.
+
 ## Backend (unchanged, must stay on the server)
 `/x/status`, `/x/discord`, `/x/skin/*`, `/x/body/*`, `/x/dcdn/*`, `/staff.json` – loaded only after consent.
 

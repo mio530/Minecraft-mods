@@ -8,6 +8,8 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const fmt = (s, o) => String(s).replace(/\{(\w+)\}/g, (_, k) => o[k]);
 const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* build below-the-fold sections in small idle tasks (keeps the first paint and input fast) */
+const later = fn => window.requestIdleCallback ? requestIdleCallback(fn, {timeout: 800}) : setTimeout(fn, 30);
 const ROOT = "../";
 const itemName = id => (L.items && L.items[id]) || id.split("_").map(w => w[0].toUpperCase() + w.slice(1)).join(" ");
 const icon = id => `<img class="pix" src="${ROOT}assets/icons/${id}.png" alt="${esc(itemName(id))}" data-name="${esc(itemName(id))}" width="32" height="32" loading="lazy">`;
@@ -94,7 +96,7 @@ function consentInit(){
   $$(".js-consent").forEach(b => b.addEventListener("click", show));
   window.ryzeConsentOpen = show;
   const c = get();
-  if (c === "all") runOpt(); else { DENY.forEach(f => { try { f(); } catch (e) {} }); if (c !== "essential") setTimeout(show, 700); }
+  if (c === "all") runOpt(); else { DENY.forEach(f => { try { f(); } catch (e) {} }); if (c !== "essential") show(); }
   const acc = $("#ccAccept"), rej = $("#ccReject");
   if (acc) acc.addEventListener("click", () => { set("all"); hide(); runOpt(); });
   if (rej) rej.addEventListener("click", () => { set("essential"); hide(); });
@@ -109,22 +111,24 @@ function reveal(sel, step = 60){
 }
 
 /* ===================== home page only ===================== */
+let userMoved = false;
+["wheel", "touchstart", "keydown", "mousedown"].forEach(ev => addEventListener(ev, () => { userMoved = true; }, {once: true, passive: true}));
 const deck = $("#deck");
 if (deck) {
   /* hero hand */
   const hand = $("#hand");
   const fan = [[-18,-150,34],[-9,-75,9],[0,0,0],[9,75,9],[18,150,34]];
-  hand.innerHTML = ["Hades","Poseidon","Zeus","Gojo","Warden"].map((name, k) => {
+  hand.innerHTML = ["Hades","Poseidon","Zeus","Chronos","Warden"].map((name, k) => {
     const i = CARDS.findIndex(c => c.n === name), c = CARDS[i], t = txt(c);
-    return `<a class="mcard" href="#cards" data-goto="${i}" style="--hue:${c.h};--r:${fan[k][0]}deg;--x:${fan[k][1]}px;--y:${fan[k][2]}px;--d:${k*90}ms;z-index:${5-Math.abs(k-2)}" aria-label="${esc(fmt(L.goto_card,{n:c.n}))}">
+    return `<a class="mcard" href="#cards" data-goto="${i}" style="--hue:${c.h};--r:${fan[k][0]}deg;--x:${fan[k][1]}px;--y:${fan[k][2]}px;--d:${k*90}ms;z-index:${5-Math.abs(k-2)}">
       <span class="mc-art">${art(c)}</span><span class="mc-name">${esc(c.n)}</span><span class="mc-role">${esc(t.r)}</span></a>`;
   }).join("");
   setTimeout(() => hand.classList.remove("dealing"), 1400);
   hand.addEventListener("click", e => { const a = e.target.closest("[data-goto]"); if (!a) return; e.preventDefault(); pick(+a.dataset.goto, true); });
 
   /* deck */
-  deck.innerHTML = CARDS.map((c, i) => { const t = txt(c); return `<button type="button" class="mcard dcard" data-i="${i}" style="--hue:${c.h}" aria-pressed="false" aria-label="${esc(fmt(L.card_label,{n:c.n}))}">
-    <span class="mc-art">${art(c)}</span><span class="mc-name">${esc(c.n)}</span><span class="mc-role">${esc(t.r)}</span></button>`; }).join("");
+  later(() => { deck.innerHTML = CARDS.map((c, i) => { const t = txt(c); return `<button type="button" class="mcard dcard" data-i="${i}" style="--hue:${c.h}" aria-pressed="false" aria-label="${esc(fmt(L.card_label,{n:c.n}))}">
+    <span class="mc-art">${art(c)}</span><span class="mc-name">${esc(c.n)}</span><span class="mc-role">${esc(t.r)}</span></button>`; }).join(""); });
   const detail = $("#cardDetail");
   function pick(i, scroll){
     const c = CARDS[i], t = txt(c);
@@ -153,7 +157,7 @@ if (deck) {
     const b = deck.querySelector(`[data-i="${i}"]`); b.classList.remove("drawn"); void b.offsetWidth; b.classList.add("drawn");
     pick(i, true);
   });
-  pick(0, false);
+  later(() => pick(0, false));
 
   /* card tilt */
   if (!RM && matchMedia("(hover:hover)").matches) {
@@ -168,7 +172,7 @@ if (deck) {
 
   /* crafting */
   const picker = $("#picker");
-  picker.innerHTML = CARDS.map((c, i) => `<button type="button" class="pick" role="tab" aria-selected="false" data-i="${i}" style="--hue:${c.h}">${art(c)}<span>${esc(c.n)}</span></button>`).join("");
+  later(() => { picker.innerHTML = CARDS.map((c, i) => `<button type="button" class="pick" role="tab" aria-selected="false" data-i="${i}" style="--hue:${c.h}">${art(c)}<span>${esc(c.n)}</span></button>`).join(""); });
   function selectCard(i){
     const c = CARDS[i], t = txt(c), rec = c.rec.split(",");
     $$(".pick", picker).forEach(p => p.setAttribute("aria-selected", +p.dataset.i === i));
@@ -191,11 +195,11 @@ if (deck) {
     const n = (cur + (e.key === "ArrowRight" ? 1 : -1) + CARDS.length) % CARDS.length;
     selectCard(n); picker.querySelector(`[data-i="${n}"]`).focus();
   });
-  selectCard(0);
+  later(() => selectCard(0));
 
   /* easy recipes */
-  $$(".g3s").forEach(g => g.innerHTML = g.dataset.r.split(",").map(id => `<div class="slot">${id === "0" ? "" : icon(id)}</div>`).join(""));
-  $$("img[data-i]").forEach(im => { im.src = `${ROOT}assets/icons/${im.dataset.i}.png`; im.dataset.name = itemName(im.dataset.i); im.alt = im.dataset.name; });
+  later(() => { $$(".g3s").forEach(g => g.innerHTML = g.dataset.r.split(",").map(id => `<div class="slot">${id === "0" ? "" : icon(id)}</div>`).join(""));
+  $$("img[data-i]").forEach(im => { im.src = `${ROOT}assets/icons/${im.dataset.i}.png`; im.dataset.name = itemName(im.dataset.i); im.alt = im.dataset.name; }); });
 
   /* minecraft-style tooltip */
   const tip = $("#tip");
@@ -207,13 +211,13 @@ if (deck) {
   }, {passive:true});
 
   /* ranks + rules */
-  $("#rankList").innerHTML = RANKS.map(r => {
+  later(() => { $("#rankList").innerHTML = RANKS.map(r => {
     const d = (L.ranks && L.ranks[r.t]) || [r.t, "", []];
     return `<details class="rank" style="--rc:${r.c}"><summary><span class="tag">[${esc(d[0])}]</span><p>${esc(d[1])}</p><svg class="ic"><use href="#i-down"/></svg></summary>
       <ul>${d[2].map(x => `<li>${esc(x)}</li>`).join("")}${(d[3] || []).map(x => `<li class="no">${esc(x)}</li>`).join("")}</ul></details>`;
   }).join("");
   let rn = 0;
-  $("#ruleList").innerHTML = (L.rules || []).map(([title, items]) => `<div class="rgroup"><h4>${esc(title)}</h4><ol start="${rn + 1}">${items.map(x => { rn++; return `<li>${esc(x)}</li>`; }).join("")}</ol></div>`).join("");
+  $("#ruleList").innerHTML = (L.rules || []).map(([title, items]) => `<div class="rgroup"><h4>${esc(title)}</h4><ol start="${rn + 1}">${items.map(x => { rn++; return `<li>${esc(x)}</li>`; }).join("")}</ol></div>`).join(""); });
 
   /* gallery lightbox */
   const shots = $$(".shot"), lb = $("#lb"), lbImg = $("#lbImg"), lbCap = $("#lbCap");
@@ -257,8 +261,8 @@ if (deck) {
     const st = +(img.dataset.f || 0); img.dataset.f = st + 1;
     const mc = img.dataset.mc, npc = img.dataset.npc, av = img.dataset.av;
     const steps = [
-      () => "/x/body/" + mc,
-      npc ? () => { const h = img.closest(".member").querySelector("h3"); if (h) h.textContent = npc; img.alt = fmt(L.skin_of, {n: npc}); return "/x/skin/" + encodeURIComponent(npc); } : null,
+      () => "/x/skin/" + mc,
+      npc ? () => { const h = img.closest(".member").querySelector("h3"); if (h) h.textContent = npc; img.alt = fmt(L.skin_of, {n: npc}); return "/x/body/" + encodeURIComponent(npc); } : null,
       av ? () => { img.classList.add("av"); return av; } : null,
       () => { img.classList.add("av", "ph"); img.onerror = null; return PLACEHOLDER; }
     ].filter(Boolean);
@@ -273,7 +277,7 @@ if (deck) {
       const mcName = mcOf(m), mc = encodeURIComponent(mcName);
       const fb = m.avatar ? esc(String(m.avatar).replace("https://cdn.discordapp.com/", "/x/dcdn/")) : "";
       return `<article class="member" style="--rc:${ROLE_COLOR[roles[0]] || "#F5C04A"}">
-        <div class="skin"><img src="/x/skin/${mc}" alt="${esc(fmt(L.skin_of, {n: mcName}))}" loading="lazy" width="120" height="216"
+        <div class="skin"><img src="/x/body/${mc}" alt="${esc(fmt(L.skin_of, {n: mcName}))}" loading="lazy" width="75" height="180"
           data-mc="${mc}" data-npc="${esc(npcFallback(m, mcName, list))}" data-av="${fb}" onerror="skinFail(this)"></div>
         <h3>${esc(mcName)}</h3><p class="dc">${esc(L.discord)}: ${esc(m.username ? "@" + m.username : m.name)}</p>
         <div class="roles">${roles.map(r => `<span class="r" style="--c:${ROLE_COLOR[r] || "#ddd"}">${esc((L.roles && L.roles[r]) || r)}</span>`).join("")}</div>
@@ -281,12 +285,13 @@ if (deck) {
     }).join("");
     reveal(".member", 70);
   }
-  renderStaff(STAFF_FALLBACK);
+  let staffLive = false;
+  later(() => { if (!staffLive) renderStaff(STAFF_FALLBACK); });
   OPT.push(() => {
     fetch("/staff.json", {cache: "no-store"}).then(r => r.ok ? r.json() : null).then(j => {
       if (!j || !Array.isArray(j.members) || !j.members.length) return;
       NPCS = Array.isArray(j.npcs) ? j.npcs : [];
-      renderStaff(j.members); $("#staffSync").hidden = false;
+      staffLive = true; renderStaff(j.members); $("#staffSync").hidden = false;
     }).catch(() => {});
   });
 
@@ -327,10 +332,14 @@ if (deck) {
     snow();
   }
 
+  later(() => {
   reveal(".sec-head", 0); reveal(".dcard", 40); reveal(".tile", 60); reveal(".step", 100); reveal(".how li", 100);
   reveal(".cmd", 40); reveal(".shot", 80); reveal(".rank", 40); reveal(".rgroup", 80); reveal(".pstat", 80);
   reveal(".fact", 80); reveal(".install li", 80); reveal(".faq details", 50);
   reveal(".mcgui, .craft-info, .kb-card, .perf-main, .pregen, .easy, .cta-card, .join-card, .mod-dl", 0);
+  /* opened with #section: sections above it just got their content, so land on the target again */
+  if (location.hash && !userMoved) { const t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView({block: "start", behavior: "auto"}); }
+  });
 }
 
 consentInit();

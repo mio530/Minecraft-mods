@@ -2,7 +2,8 @@
 
 Source of truth: `eu/ryzesmp/lore/RyzeCardLore.class` read directly from **Cards.jar v1.6.11-merge**
 (built 2026-12-06, SHA-256 `a9d7a17b…f43d3`, running on the "Ryze testing" server; **not live**).
-EN = the exact lore strings from the jar (checked automatically: all 14 cards are identical).
+EN = the exact lore strings from the jar (checked automatically: all cards are identical).
+**Gojo was removed from the website on 2026-12-09 at the owner's request (13 cards). It is still in the plugin jar.**
 DE = faithful translation (numbers, durations and conditions kept).
 
 | Card | Website status | Changes vs. the old site text (v1.4.1) |
@@ -11,7 +12,6 @@ DE = faithful translation (numbers, durations and conditions kept).
 | Poseidon | ✅ | Trident Rush, Tidal Wave, passive text |
 | Hades | ✅ | Fully reworked: Lord of the Dead, Dread Presence, Soul Chains, Reap |
 | Ares | ✅ | unchanged |
-| Gojo | ✅ | unchanged |
 | Warden | ✅ | Sonic Boom "(3 hearts)" |
 | Wither | ✅ | Passive "Permanent +5 hearts." |
 | Chronos | ✅ | Temporal Rewind, Time Lock |

@@ -4,14 +4,14 @@
 {{> head}}
 <title>{{meta.title}}</title>
 <meta name="description" content="{{meta.desc}}">
-<meta name="keywords" content="Minecraft server, Minecraft SMP, survival server, Minecraft 1.21.11 server, Java Edition server, mythical cards, card abilities, PvP, proximity voice chat, deutscher Minecraft Server, Minecraft Survival Server, SMP Server, ryzesmp">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="RyzeSMP">
 <meta property="og:url" content="https://ryzesmp.org/{{lang}}/">
 <meta property="og:title" content="{{meta.og_title}}">
 <meta property="og:description" content="{{meta.og_desc}}">
-<meta property="og:image" content="https://ryzesmp.org/og-winter.jpg?v=winter1">
+<meta property="og:image" content="https://ryzesmp.org/assets/og.jpg">
+<meta property="og:image:alt" content="{{meta.og_alt}}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="{{meta.locale}}">
@@ -19,8 +19,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{{meta.og_title}}">
 <meta name="twitter:description" content="{{meta.tw_desc}}">
-<meta name="twitter:image" content="https://ryzesmp.org/og-winter.jpg?v=winter1">
-<link rel="preload" href="{{r}}assets/shots/the-lobby-island.webp" as="image" fetchpriority="high">
+<meta name="twitter:image" content="https://ryzesmp.org/assets/og.jpg">
+<meta name="twitter:image:alt" content="{{meta.og_alt}}">
+<link rel="preload" as="image" href="{{r}}assets/shots/the-lobby-island.webp" imagesrcset="{{r}}assets/shots/the-lobby-island-800.webp 800w, {{r}}assets/shots/the-lobby-island.webp 1400w" imagesizes="100vw" fetchpriority="high">
 <script type="application/ld+json">{{jsonld}}</script>
 </head>
 <body>
@@ -30,7 +31,7 @@
 <main id="main">
 <section class="hero" id="top">
   <div class="hero-bg" aria-hidden="true">
-    <img src="{{r}}assets/shots/the-lobby-island.webp" alt="" width="1400" height="702" fetchpriority="high">
+    <img src="{{r}}assets/shots/the-lobby-island.webp" srcset="{{r}}assets/shots/the-lobby-island-800.webp 800w, {{r}}assets/shots/the-lobby-island.webp 1400w" sizes="100vw" alt="" width="1400" height="702" fetchpriority="high">
     <canvas id="snow"></canvas>
   </div>
   <div class="wrap hero-in">
@@ -40,7 +41,7 @@
       <p class="hero-sub">{{hero.sub}}</p>
       <div class="ipbox">
         <div class="ipbox-ip"><small>{{common.server_ip}}</small><code>ryzesmp.org</code></div>
-        <button type="button" class="btn btn-gold js-copy" data-label="{{common.copy_ip}}"><svg class="ic"><use href="#i-copy"/></svg><span>{{common.copy_ip}}</span></button>
+        <button type="button" class="btn btn-gold js-copy" data-label="{{common.copy_ip}}" aria-label="{{common.copy_ip}}: ryzesmp.org"><svg class="ic"><use href="#i-copy"/></svg><span>{{common.copy_ip}}</span></button>
       </div>
       <div class="hero-actions">
         <a class="btn btn-discord js-discord" href="https://discord.gg/XtWcbjguGM" target="_blank" rel="noopener"><svg class="ic"><use href="#i-discord"/></svg><span>{{common.join_discord}}</span></a>
@@ -240,7 +241,7 @@
       </ol>
       <div class="ipbox ipbox-lg">
         <div class="ipbox-ip"><small>{{common.server_ip}}</small><code>ryzesmp.org</code></div>
-        <button type="button" class="btn btn-gold js-copy" data-label="{{common.copy_ip}}"><svg class="ic"><use href="#i-copy"/></svg><span>{{common.copy_ip}}</span></button>
+        <button type="button" class="btn btn-gold js-copy" data-label="{{common.copy_ip}}" aria-label="{{common.copy_ip}}: ryzesmp.org"><svg class="ic"><use href="#i-copy"/></svg><span>{{common.copy_ip}}</span></button>
       </div>
     </div>
   </div>

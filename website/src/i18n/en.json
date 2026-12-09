@@ -1,12 +1,13 @@
 {
   "meta": {
-    "title": "RyzeSMP – Minecraft Survival SMP Server with 14 Mythical Cards | Java 1.21.11",
-    "desc": "RyzeSMP is a Minecraft Java survival SMP server (1.21.11) built around 14 mythical cards with abilities. Craft your card, fight, join the community. IP: ryzesmp.org",
+    "title": "RyzeSMP – Minecraft SMP Server with 13 Mythical Cards",
+    "desc": "RyzeSMP is a Minecraft Java 1.21.11 survival SMP server with 13 mythical cards. Craft your card, use its abilities in PvP and join the community. IP: ryzesmp.org",
     "og_title": "RyzeSMP – Minecraft Survival SMP with Mythical Cards",
-    "og_desc": "Craft a god. Survive with it. Minecraft Java 1.21.11 survival SMP with 14 mythical cards. Join at ryzesmp.org",
-    "tw_desc": "Minecraft Java 1.21.11 survival SMP with 14 mythical cards. IP: ryzesmp.org",
+    "og_desc": "Craft a god. Survive with it. Minecraft Java 1.21.11 survival SMP with 13 mythical cards. Join at ryzesmp.org",
+    "tw_desc": "Minecraft Java 1.21.11 survival SMP with 13 mythical cards. IP: ryzesmp.org",
     "locale": "en_US",
-    "locale_alt": "de_DE"
+    "locale_alt": "de_DE",
+    "og_alt": "RyzeSMP – Join now! Minecraft Java 1.21.11 survival SMP with 13 mythical cards. IP ryzesmp.org"
   },
   "nav": {
     "skip": "Skip to content",
@@ -43,7 +44,7 @@
     "pill": "Java Edition 1.21.11 · Survival SMP",
     "h1a": "Craft a god.",
     "h1b": "Survive with it.",
-    "sub": "RyzeSMP is a Minecraft Java survival server built around 14 mythical cards. Gather rare items, craft your card and fight with its powers.",
+    "sub": "RyzeSMP is a Minecraft Java survival server built around 13 mythical cards. Gather rare items, craft your card and fight with its powers.",
     "explore": "Explore the cards",
     "checking": "Checking the server…",
     "hand": "Featured cards",
@@ -51,7 +52,7 @@
   },
   "facts": {
     "label": "At a glance",
-    "f1": "14 mythical cards",
+    "f1": "13 mythical cards",
     "f1s": "Each with a passive and two abilities",
     "f2": "Pre-generated world",
     "f2s": "No chunk lag while exploring",
@@ -62,7 +63,7 @@
   },
   "cards": {
     "eyebrow": "The deck",
-    "h2": "Fourteen cards.<br>Fourteen powers.",
+    "h2": "Thirteen cards.<br>Thirteen powers.",
     "lede": "Every card has a passive power that is always active and two abilities you trigger yourself. Pick a card to see what it does.",
     "draw": "Draw a random card"
   },
@@ -223,7 +224,19 @@
       ],
       [
         "What makes RyzeSMP different from other SMP servers?",
-        "RyzeSMP is a survival SMP built around 14 mythical cards. You craft a card yourself from rare items in a server-wide ritual, then fight with its passive power and two abilities."
+        "RyzeSMP is a survival SMP built around 13 mythical cards. You craft a card yourself from rare items in a server-wide ritual, then fight with its passive power and two abilities."
+      ],
+      [
+        "How do I get a card on RyzeSMP?",
+        "You craft your card yourself at a crafting table from rare items. Crafting starts a ritual that the whole server sees. Keep the crafting table safe until the timer ends. Only one ritual can run at a time, with a 10-minute break after each. Type <code>/cardrecipes</code> to see every recipe in-game."
+      ],
+      [
+        "How do I use card abilities?",
+        "Press F for your first ability and Shift + F for your second. For the card in your second slot, double-tap the key. You can also type <code>/ability 1</code> or <code>/ability 2</code>. No mod is needed."
+      ],
+      [
+        "Does RyzeSMP have voice chat?",
+        "Yes. RyzeSMP has proximity voice chat with Simple Voice Chat. Install the Simple Voice Chat mod and talk to players standing near you."
       ],
       [
         "Do I need mods to play?",
@@ -246,14 +259,14 @@
     "next": "Next"
   },
   "foot": {
-    "tagline": "Minecraft Java survival with 14 mythical cards. Craft a god. Survive with it.",
+    "tagline": "Minecraft Java survival with 13 mythical cards. Craft a god. Survive with it.",
     "play": "Play",
     "legal": "Legal",
     "privacy": "Privacy policy",
     "cookies": "Cookie settings",
     "about_t": "About RyzeSMP",
-    "about": "RyzeSMP is a Minecraft Java survival server (SMP) for version 1.21.11. What makes it special: 14 mythical cards that you craft yourself from rare items and use in combat with their own abilities. On top of that: proximity voice chat, a pre-generated world without chunk lag, home, TPA and RTP. Server IP: ryzesmp.org",
-    "mojang": "Not affiliated with Mojang or Microsoft."
+    "about": "RyzeSMP is a Minecraft Java survival server (SMP) for version 1.21.11. What makes it special: 13 mythical cards that you craft yourself from rare items and use in combat with their own abilities. On top of that: proximity voice chat, a pre-generated world without chunk lag, home, TPA and RTP. Server IP: ryzesmp.org",
+    "mojang": "Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft."
   },
   "cc": {
     "title": "Cookies & privacy",
@@ -264,7 +277,8 @@
   },
   "priv": {
     "title": "Privacy policy",
-    "back": "Back to RyzeSMP"
+    "back": "Back to RyzeSMP",
+    "desc": "Privacy policy of the RyzeSMP website ryzesmp.org: which data is stored, the consent for live data and your rights."
   },
   "js": {
     "copied": "Copied",
@@ -326,15 +340,6 @@
         "Enrage for extra damage and resistance.",
         "Duel of the Gods",
         "Locks a target into a duel and boosts you."
-      ],
-      "Gojo": [
-        "The Honored One",
-        "Infinity",
-        "Periodically negates incoming hits.",
-        "Cursed Technique Blue",
-        "Pulls enemies into a crushing point.",
-        "Cursed Technique Red",
-        "A repulsion blast. Blue and Red combine into Hollow Nuke."
       ],
       "Warden": [
         "Deep Dark Power",

@@ -2,7 +2,7 @@
 :root{
   --bg:#080714; --bg2:#0d0b20; --card:#131030; --card2:#1a1640;
   --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.15);
-  --ink:#f3f1ff; --mute:#aaa6cc; --dim:#76729c;
+  --ink:#f3f1ff; --mute:#aaa6cc; --dim:#8a86b0;
   --gold:#f5c04a; --gold2:#ff9a3d; --violet:#8b5cf6; --violet2:#5b3fd6; --ice:#9fd8ff; --discord:#5865F2;
   --ok:#4ade80; --bad:#f87171;
   --fd:"Unbounded",system-ui,sans-serif; --fb:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif; --fm:"Cinzel",Georgia,serif;
@@ -446,7 +446,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 .ipchip:hover{border-color:var(--gold);color:var(--gold)}
 .ipchip .ic{width:16px;height:16px}
 .foot-col{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
-.foot-col h4,.foot-about h4{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:4px}
+.foot-col h2,.foot-about h2{font-family:var(--fb);line-height:1.3;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:4px}
 .foot-col a{text-decoration:none;color:var(--mute);font-size:15px}
 .foot-col a:hover{color:var(--ink)}
 .lang-foot{margin-top:8px}

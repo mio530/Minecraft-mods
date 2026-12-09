@@ -8,7 +8,6 @@ const CARDS = [
   {n:"Poseidon", h:"#3FC1E0", rit:300, rec:"nautilus_shell,tide_armor_trim_smithing_template,nautilus_shell,trident,conduit,trident,nautilus_shell,tide_armor_trim_smithing_template,nautilus_shell"},
   {n:"Hades", h:"#9B6CFF", rit:500, rec:"wither_skeleton_skull,wither_rose,wither_skeleton_skull,rib_armor_trim_smithing_template,skeleton_skull,rib_armor_trim_smithing_template,wither_skeleton_skull,wither_rose,wither_skeleton_skull"},
   {n:"Ares", h:"#E5484D", rit:500, rec:"heavy_core,enchanted_golden_apple,heavy_core,music_disc_creator_music_box,nether_star,music_disc_creator_music_box,heavy_core,enchanted_golden_apple,heavy_core"},
-  {n:"Gojo", h:"#7DD3FC", rit:600, rec:"dragon_breath,nether_star,dragon_breath,dragon_head,dragon_egg,dragon_head,dragon_breath,nether_star,dragon_breath"},
   {n:"Warden", h:"#14B8A6", rit:400, rec:"sculk_shrieker,echo_shard,sculk_shrieker,silence_armor_trim_smithing_template,beacon,silence_armor_trim_smithing_template,sculk_shrieker,echo_shard,sculk_shrieker"},
   {n:"Wither", h:"#A1A1B5", rit:400, rec:"wither_skeleton_skull,skull_pottery_sherd,wither_skeleton_skull,wither_rose,skull_banner_pattern,wither_rose,wither_skeleton_skull,skull_pottery_sherd,wither_skeleton_skull"},
   {n:"Chronos", h:"#D4A373", rit:300, rec:"cobweb,totem_of_undying,cobweb,clock,heavy_core,clock,blue_ice,totem_of_undying,blue_ice"},

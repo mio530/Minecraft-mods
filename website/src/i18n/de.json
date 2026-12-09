@@ -1,12 +1,13 @@
 {
   "meta": {
-    "title": "RyzeSMP – Minecraft Survival-SMP-Server mit 14 mythischen Karten | Java 1.21.11",
-    "desc": "RyzeSMP ist ein Minecraft Java Survival-SMP-Server (1.21.11) rund um 14 mythische Karten mit Fähigkeiten. Crafte deine Karte, kämpfe, werde Teil der Community. IP: ryzesmp.org",
+    "title": "RyzeSMP – Minecraft SMP-Server mit 13 mythischen Karten",
+    "desc": "RyzeSMP ist ein Minecraft Java 1.21.11 Survival-SMP-Server mit 13 mythischen Karten. Crafte deine Karte, kämpfe mit ihren Fähigkeiten und werde Teil der Community. IP: ryzesmp.org",
     "og_title": "RyzeSMP – Minecraft Survival-SMP mit mythischen Karten",
-    "og_desc": "Erschaffe einen Gott. Überlebe mit ihm. Minecraft Java 1.21.11 Survival-SMP mit 14 mythischen Karten. Joine über ryzesmp.org",
-    "tw_desc": "Minecraft Java 1.21.11 Survival-SMP mit 14 mythischen Karten. IP: ryzesmp.org",
+    "og_desc": "Erschaffe einen Gott. Überlebe mit ihm. Minecraft Java 1.21.11 Survival-SMP mit 13 mythischen Karten. Joine über ryzesmp.org",
+    "tw_desc": "Minecraft Java 1.21.11 Survival-SMP mit 13 mythischen Karten. IP: ryzesmp.org",
     "locale": "de_DE",
-    "locale_alt": "en_US"
+    "locale_alt": "en_US",
+    "og_alt": "RyzeSMP – Jetzt joinen! Minecraft Java 1.21.11 Survival-SMP mit 13 mythischen Karten. IP ryzesmp.org"
   },
   "nav": {
     "skip": "Zum Inhalt springen",
@@ -43,7 +44,7 @@
     "pill": "Java Edition 1.21.11 · Survival-SMP",
     "h1a": "Erschaffe einen Gott.",
     "h1b": "Überlebe mit ihm.",
-    "sub": "RyzeSMP ist ein Minecraft Java Survival-Server rund um 14 mythische Karten. Sammle seltene Items, crafte deine Karte und kämpfe mit ihren Kräften.",
+    "sub": "RyzeSMP ist ein Minecraft Java Survival-Server rund um 13 mythische Karten. Sammle seltene Items, crafte deine Karte und kämpfe mit ihren Kräften.",
     "explore": "Karten entdecken",
     "checking": "Server wird geprüft…",
     "hand": "Ausgewählte Karten",
@@ -51,7 +52,7 @@
   },
   "facts": {
     "label": "Auf einen Blick",
-    "f1": "14 mythische Karten",
+    "f1": "13 mythische Karten",
     "f1s": "Jede mit Passiv und zwei Fähigkeiten",
     "f2": "Vorgenerierte Welt",
     "f2s": "Kein Chunk-Lag beim Erkunden",
@@ -62,7 +63,7 @@
   },
   "cards": {
     "eyebrow": "Das Deck",
-    "h2": "Vierzehn Karten.<br>Vierzehn Kräfte.",
+    "h2": "Dreizehn Karten.<br>Dreizehn Kräfte.",
     "lede": "Jede Karte hat eine passive Kraft, die immer aktiv ist, und zwei Fähigkeiten, die du selbst auslöst. Wähle eine Karte, um zu sehen, was sie kann.",
     "draw": "Zufällige Karte ziehen"
   },
@@ -223,7 +224,19 @@
       ],
       [
         "Was unterscheidet RyzeSMP von anderen SMP-Servern?",
-        "RyzeSMP ist ein Survival-SMP rund um 14 mythische Karten. Du craftest eine Karte selbst aus seltenen Items in einem serverweiten Ritual und kämpfst dann mit ihrer passiven Kraft und zwei Fähigkeiten."
+        "RyzeSMP ist ein Survival-SMP rund um 13 mythische Karten. Du craftest eine Karte selbst aus seltenen Items in einem serverweiten Ritual und kämpfst dann mit ihrer passiven Kraft und zwei Fähigkeiten."
+      ],
+      [
+        "Wie bekomme ich eine Karte auf RyzeSMP?",
+        "Du craftest deine Karte selbst an einer Werkbank aus seltenen Items. Das Craften startet ein Ritual, das der ganze Server sieht. Halte die Werkbank sicher, bis der Timer abläuft. Es kann immer nur ein Ritual gleichzeitig laufen, danach gibt es 10 Minuten Pause. Mit <code>/cardrecipes</code> siehst du alle Rezepte im Spiel."
+      ],
+      [
+        "Wie nutze ich die Fähigkeiten meiner Karte?",
+        "Drücke F für deine erste Fähigkeit und Shift + F für deine zweite. Für die Karte im zweiten Slot drückst du die Taste zweimal schnell hintereinander. Du kannst auch <code>/ability 1</code> oder <code>/ability 2</code> eingeben. Dafür brauchst du keine Mod."
+      ],
+      [
+        "Gibt es auf RyzeSMP Voice-Chat?",
+        "Ja. RyzeSMP hat Proximity-Voice-Chat mit Simple Voice Chat. Installiere die Simple-Voice-Chat-Mod und sprich mit Spielern in deiner Nähe."
       ],
       [
         "Brauche ich Mods zum Spielen?",
@@ -246,14 +259,14 @@
     "next": "Nächstes Bild"
   },
   "foot": {
-    "tagline": "Minecraft Java Survival mit 14 mythischen Karten. Erschaffe einen Gott. Überlebe mit ihm.",
+    "tagline": "Minecraft Java Survival mit 13 mythischen Karten. Erschaffe einen Gott. Überlebe mit ihm.",
     "play": "Spielen",
     "legal": "Rechtliches",
     "privacy": "Datenschutz",
     "cookies": "Cookie-Einstellungen",
     "about_t": "Über RyzeSMP",
-    "about": "RyzeSMP ist ein Minecraft Java Survival-Server (SMP) für Version 1.21.11. Das Besondere: 14 mythische Karten, die du selbst aus seltenen Items craftest und mit eigenen Fähigkeiten im Kampf einsetzt. Dazu kommen Proximity-Voice-Chat, eine vorgenerierte Welt ohne Chunk-Lag, Home, TPA und RTP. Server-IP: ryzesmp.org",
-    "mojang": "Nicht mit Mojang oder Microsoft verbunden."
+    "about": "RyzeSMP ist ein Minecraft Java Survival-Server (SMP) für Version 1.21.11. Das Besondere: 13 mythische Karten, die du selbst aus seltenen Items craftest und mit eigenen Fähigkeiten im Kampf einsetzt. Dazu kommen Proximity-Voice-Chat, eine vorgenerierte Welt ohne Chunk-Lag, Home, TPA und RTP. Server-IP: ryzesmp.org",
+    "mojang": "Kein offizielles Minecraft-Produkt. Nicht von Mojang oder Microsoft genehmigt oder mit ihnen verbunden."
   },
   "cc": {
     "title": "Cookies & Datenschutz",
@@ -264,7 +277,8 @@
   },
   "priv": {
     "title": "Datenschutzerklärung",
-    "back": "Zurück zu RyzeSMP"
+    "back": "Zurück zu RyzeSMP",
+    "desc": "Datenschutzerklärung der RyzeSMP-Website ryzesmp.org: welche Daten gespeichert werden, die Einwilligung für Live-Daten und deine Rechte."
   },
   "js": {
     "copied": "Kopiert",
@@ -326,15 +340,6 @@
         "Gerate in Rage für mehr Schaden und Resistenz.",
         "Duell der Götter",
         "Zwingt ein Ziel in ein Duell und stärkt dich."
-      ],
-      "Gojo": [
-        "Der Auserwählte",
-        "Unendlichkeit",
-        "Wehrt in regelmäßigen Abständen eingehende Treffer ab.",
-        "Verfluchte Technik Blau",
-        "Zieht Gegner in einen zermalmenden Punkt.",
-        "Verfluchte Technik Rot",
-        "Eine abstoßende Explosion. Blau und Rot verbinden sich zur Hohlen Vernichtung."
       ],
       "Warden": [
         "Macht der Tiefen Dunkelheit",

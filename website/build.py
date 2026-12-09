@@ -13,7 +13,7 @@ Output: dist/en/..., dist/de/... plus root redirects (/ and /datenschutz.html),
 a 404 page per language (/en/404.html, /de/404.html, /404.html) and .htaccess 404 rules.
 English is the default and the fallback for any missing translation.
 """
-import json, re, shutil, sys
+import hashlib, json, re, shutil, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -59,6 +59,48 @@ def render(tpl, vals, partials):
     return re.sub(r"\{\{([\w.]+)\}\}", sub, tpl)
 
 
+HTACCESS = """# RyzeSMP website (Apache). Other servers: see README.
+ErrorDocument 404 /en/404.html
+AddDefaultCharset UTF-8
+AddType image/webp .webp
+AddType font/woff2 .woff2
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json image/svg+xml application/xml text/plain
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  # css/js carry ?v=<hash> in every page, fonts/images change rarely
+  <FilesMatch "\\.(css|js|woff2)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\\.(png|jpg|webp|svg|ico)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+  <FilesMatch "\\.(html|xml|txt)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
+"""
+
+
+def minify_css(css):
+    """Safe minify: comments, whitespace, spaces around { } ; , and > (calc() spacing is kept)."""
+    css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+    css = re.sub(r"\s+", " ", css)
+    css = re.sub(r"\s*([{};,>])\s*", r"\1", css)
+    css = css.replace(";}", "}")
+    return css.strip() + "\n"
+
+
+def vhash(p):
+    return hashlib.sha256(p.read_bytes()).hexdigest()[:10]
+
+
 def faq(items):
     return "\n".join(
         f'<details><summary>{q}<svg class="ic"><use href="#i-down"/></svg></summary><p>{a}</p></details>' for q, a in items)
@@ -70,7 +112,7 @@ def jsonld(t, lang):
         {"@type": "WebSite", "@id": "https://ryzesmp.org/#website", "url": "https://ryzesmp.org/", "name": "RyzeSMP",
          "description": t["meta"]["desc"], "inLanguage": LANGS},
         {"@type": "Organization", "@id": "https://ryzesmp.org/#org", "name": "RyzeSMP", "url": "https://ryzesmp.org/",
-         "logo": "https://ryzesmp.org/x/icon", "sameAs": ["https://discord.gg/XtWcbjguGM"]},
+         "logo": "https://ryzesmp.org/assets/logo.png", "sameAs": ["https://discord.gg/XtWcbjguGM"]},
         {"@type": "FAQPage", "inLanguage": lang, "mainEntity": [
             {"@type": "Question", "name": strip(q), "acceptedAnswer": {"@type": "Answer", "text": strip(a)}}
             for q, a in t["faq"]["items"]]},
@@ -97,9 +139,13 @@ def main():
         shutil.rmtree(DIST)
     shutil.copytree(ROOT / "static", DIST)
     (DIST / "css").mkdir(); (DIST / "js").mkdir()
-    shutil.copy(SRC / "site.css", DIST / "css" / "site.css")
+    # fonts.css is merged into site.css (one render-blocking request less)
+    fonts = (ROOT / "static" / "fonts" / "fonts.css").read_text("utf-8")
+    fonts = re.sub(r"url\(([^)/]+)\)", r"url(../fonts/\1)", fonts)
+    (DIST / "css" / "site.css").write_text(minify_css(fonts + "\n" + (SRC / "site.css").read_text("utf-8")), "utf-8")
     shutil.copy(SRC / "app.js", DIST / "js" / "app.js")
     shutil.copy(SRC / "data.js", DIST / "js" / "data.js")
+    ver = {"v_css": vhash(DIST / "css" / "site.css"), "v_app": vhash(DIST / "js" / "app.js"), "v_data": vhash(DIST / "js" / "data.js")}
 
     partials = {p.stem: p.read_text("utf-8") for p in (SRC / "partials").glob("*.html")}
     partials["sprite"] = (SRC / "sprite.svg").read_text("utf-8")
@@ -113,9 +159,9 @@ def main():
         vals = {k: v for k, v in flat(t) if isinstance(v, str)}
         vals.update(lang=lang, js_strings=json.dumps(t["js"], ensure_ascii=False).replace("</", "<\\/"),
                     faq_html=faq(t["faq"]["items"]), jsonld=jsonld(t, lang),
-                    privacy_body=(SRC / "i18n" / f"privacy.{lang}.html").read_text("utf-8"), r="../")
+                    privacy_body=(SRC / "i18n" / f"privacy.{lang}.html").read_text("utf-8"), r="../", **ver)
         # attribute-safe meta values
-        for k in [k for k in vals if k.startswith("meta.")]:
+        for k in [k for k in vals if k.startswith("meta.") or k == "priv.desc"]:
             vals[k] = esc(vals[k])
         out = DIST / lang
         out.mkdir()
@@ -144,8 +190,17 @@ def main():
     (DIST / "datenschutz.html").write_text(redirect("privacy.html"), "utf-8")
     shutil.copy(DIST / "en" / "404.html", DIST / "404.html")
     # Apache: unknown paths get the 404 page in the right language (other servers: see README)
-    (DIST / ".htaccess").write_text("ErrorDocument 404 /en/404.html\n", "utf-8")
+    (DIST / ".htaccess").write_text(HTACCESS, "utf-8")
     (DIST / "de" / ".htaccess").write_text("ErrorDocument 404 /de/404.html\n", "utf-8")
+    # search engines
+    (DIST / "robots.txt").write_text("User-agent: *\nAllow: /\nDisallow: /x/\n\nSitemap: https://ryzesmp.org/sitemap.xml\n", "utf-8")
+    urls = []
+    for page in ["", "privacy.html"][:1]:      # the privacy page is noindex
+        alts = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="https://ryzesmp.org/{l}/{page}"/>' for l in LANGS)
+        alts += f'<xhtml:link rel="alternate" hreflang="x-default" href="https://ryzesmp.org/en/{page}"/>'
+        urls += [f"<url><loc>https://ryzesmp.org/{l}/{page}</loc>{alts}</url>" for l in LANGS]
+    (DIST / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+        'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(urls) + "\n</urlset>\n", "utf-8")
     print("built", sorted(str(p.relative_to(DIST)) for p in DIST.rglob("*.html")))
 
 
