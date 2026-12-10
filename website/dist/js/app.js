@@ -344,29 +344,135 @@ if (deck) {
 
 consentInit();
 
-/* ---------- light snow in the hero only (pauses off-screen / hidden tab) ---------- */
+/* ---------- snow: falling flakes that settle on surfaces (full page, performance-capped) ---------- */
 function snow(){
-  const cv = $("#snow"); if (!cv) return;
-  const cx = cv.getContext("2d"), hero = $(".hero");
-  const mobile = innerWidth < 760, DPR = Math.min(mobile ? 1.5 : 2, devicePixelRatio || 1);
-  let W, H, F = [], visible = true, raf = 0, last = 0;
-  const mk = init => { const near = Math.random() < .35; return {x: Math.random() * W, y: init ? Math.random() * H : -10, r: (near ? 1.4 + Math.random() * 1.4 : .6 + Math.random() * .9) * DPR, s: (near ? .5 : .22) + Math.random() * .35, d: Math.random() * 6.28, o: near ? .55 + Math.random() * .3 : .25 + Math.random() * .25}; };
-  function size(){ W = cv.width = Math.floor(cv.clientWidth * DPR); H = cv.height = Math.floor(cv.clientHeight * DPR); const n = Math.max(20, Math.min(mobile ? 50 : 110, Math.round(cv.clientWidth * cv.clientHeight / 16000))); F = Array.from({length: n}, () => mk(true)); }
-  function tick(t){
-    raf = 0; if (!visible || document.hidden) return;
-    const dt = Math.min(40, (t - last) || 16); last = t;
-    cx.clearRect(0, 0, W, H); cx.fillStyle = "#eef3ff";
-    for (const p of F) {
-      p.y += p.s * dt * .05 * DPR; p.d += dt * .0012; p.x += Math.sin(p.d) * .35 * DPR;
-      if (p.y > H + 10) Object.assign(p, mk(false));
-      cx.globalAlpha = p.o; cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 6.283); cx.fill();
+  try{
+    var rm = matchMedia && matchMedia("(prefers-reduced-motion: reduce)");
+    if (rm && rm.matches) return;
+    var cv = document.getElementById("snow"); if (!cv) return;
+    var cx = cv.getContext("2d");
+    var mobile = innerWidth < 760;
+    var DPR = Math.min(mobile ? 1.5 : 2, window.devicePixelRatio || 1);
+    var W, H, F = [], surfs = [], windT = 0, wind = 0;
+    var CAP = 15, COLW = 6, MAXCOL = 110;
+    // depth-layered flake
+    function mk(init){
+      var near = Math.random() < 0.5;
+      var r = (near ? Math.random()*1.7+1.5 : Math.random()*1.0+0.6) * DPR;
+      return {x: Math.random()*W, y: init ? Math.random()*H : -12*DPR, py: 0, r: r,
+        s: (near ? Math.random()*0.55+0.5 : Math.random()*0.3+0.25) * DPR,
+        d: Math.random()*6.28, sw: (near ? Math.random()*0.9+0.5 : Math.random()*0.5+0.25),
+        o: near ? Math.random()*0.35+0.5 : Math.random()*0.25+0.28};
     }
-    raf = requestAnimationFrame(tick);
-  }
-  const go = () => { if (!raf && visible && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(tick); } };
-  new IntersectionObserver(es => { visible = es[0].isIntersecting; go(); }).observe(hero);
-  document.addEventListener("visibilitychange", go);
-  addEventListener("resize", () => { size(); });
-  size(); go();
+    // layout-top (immune to reveal transforms), via offset chain
+    function docTop(el){ var y = 0; while (el) { y += el.offsetTop || 0; el = el.offsetParent; } return y; }
+    var SEL = mobile
+      ? ".ipbox, .pstat, .pg-list li, .tile, .rank, .member"
+      : ".ipbox, .pstat, .pg-list li, .tile, .rank, .member, .shot, .kb-card, .cmd, .join-card, .cta-card, .mod-dl";
+    function measure(){
+      surfs = []; var sx = scrollX;
+      document.querySelectorAll(SEL).forEach(function(el){
+        var rc = el.getBoundingClientRect(); if (rc.width < 40) return;
+        var cols = Math.max(4, Math.min(MAXCOL, Math.round(rc.width/COLW)));
+        var cs = getComputedStyle(el), colw = rc.width/cols;
+        var rL = Math.min(parseFloat(cs.borderTopLeftRadius)||0, rc.width/2, 30);
+        var rR = Math.min(parseFloat(cs.borderTopRightRadius)||0, rc.width/2, 30);
+        // off[c] = how far the rounded top edge dips below the flat top; tap[c] tapers snow to 0 into the corners
+        var off = new Float32Array(cols), tap = new Float32Array(cols), c, xx, o, t, dx;
+        for (c = 0; c < cols; c++){
+          xx = (c+0.5)*colw; o = 0; t = 1;
+          if (rL > 0 && xx < rL){ dx = xx; o = rL - Math.sqrt(Math.max(0, rL*rL-(dx-rL)*(dx-rL))); t = dx/rL; }
+          else if (rR > 0 && xx > rc.width-rR){ dx = rc.width-xx; o = rR - Math.sqrt(Math.max(0, rR*rR-(dx-rR)*(dx-rR))); t = dx/rR; }
+          off[c] = o; tap[c] = t*t*(3-2*t);
+        }
+        surfs.push({top: docTop(el), left: rc.left+sx, w: rc.width, cols: cols, colw: colw, off: off, tap: tap, h: new Float32Array(cols)});
+      });
+    }
+    function size(){
+      W = cv.width = Math.floor(innerWidth*DPR); H = cv.height = Math.floor(innerHeight*DPR);
+      cv.style.width = innerWidth + "px"; cv.style.height = innerHeight + "px"; // CSS size = viewport, backing = DPR-scaled
+
+      var n = Math.round(innerWidth*innerHeight/(mobile?30000:22000));
+      n = Math.max(24, Math.min(mobile?70:150, n));
+      F = []; for (var i = 0; i < n; i++) F.push(mk(true));
+      measure();
+    }
+    var running = true, last = 0, meltAcc = 0;
+    function tick(t){
+      if (!running) return;
+      var dt = Math.min(42, (t-last)||16); last = t; var sy = scrollY;
+      cx.clearRect(0, 0, W, H);
+      windT += dt*0.0004; wind = Math.sin(windT)*0.5;
+      meltAcc += dt; var melt = 0; if (meltAcc > 120){ melt = meltAcc*0.0009; meltAcc = 0; }
+      var act = [], si, s, vt, c;
+      for (si = 0; si < surfs.length; si++){
+        s = surfs[si]; vt = s.top-sy;
+        if (melt){ for (c = 0; c < s.cols; c++){ if (s.h[c] > 0) s.h[c] = s.h[c] > melt ? s.h[c]-melt : 0; } }
+        if (vt > -16 && vt < innerHeight+16){ s._vt = vt; act.push(s); }
+      }
+      var i, p, a, fx, fy, fyp, landed, s2, col, add;
+      for (i = 0; i < F.length; i++){
+        p = F[i]; p.py = p.y;
+        p.y += p.s*dt*0.04; p.d += 0.012*dt*0.05;
+        p.x += (Math.sin(p.d)*p.sw+wind)*DPR*dt*0.028;
+        if (p.x < -12) p.x = W+12; else if (p.x > W+12) p.x = -12;
+        fx = p.x/DPR; fy = p.y/DPR; fyp = p.py/DPR; landed = false;
+        for (a = 0; a < act.length; a++){
+          s2 = act[a];
+          if (fx >= s2.left && fx < s2.left+s2.w){
+            col = ((fx-s2.left)/s2.w*s2.cols)|0; if (col < 0) col = 0; else if (col >= s2.cols) col = s2.cols-1;
+            var topY = s2._vt + s2.off[col]; // land on the rounded top edge, not the flat line
+            if (fy >= topY && fyp < topY){
+              add = (p.r/DPR)*1.3*s2.tap[col]; // corners grow slower, so snow stays pillowy there
+              s2.h[col] = Math.min(CAP, s2.h[col]+add);
+              if (col > 0) s2.h[col-1] = Math.min(CAP, s2.h[col-1]+add*0.5);
+              if (col < s2.cols-1) s2.h[col+1] = Math.min(CAP, s2.h[col+1]+add*0.5);
+              landed = true; break;
+            }
+          }
+        }
+        if (landed || p.y > H+12){ p.y = -12*DPR; p.x = Math.random()*W; p.py = p.y; }
+        cx.globalAlpha = p.o; cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 6.283); cx.fillStyle = "#eaf2ff"; cx.fill();
+      }
+      // settled snow: pillowy layer that follows each surface's rounded top edge
+      cx.fillStyle = "#f1f6ff"; cx.globalAlpha = 0.97;
+      var a2, s3, c2, h, px, py, prevx, prevy, mx, my, any;
+      for (a2 = 0; a2 < act.length; a2++){
+        s3 = act[a2]; any = false;
+        for (c2 = 0; c2 < s3.cols; c2++){ if (s3.h[c2]*s3.tap[c2] > 0.5){ any = true; break; } }
+        if (!any) continue;
+        cx.beginPath();
+        prevx = null;
+        for (c2 = 0; c2 < s3.cols; c2++){
+          h = s3.h[c2]*s3.tap[c2];
+          px = (s3.left+(c2+0.5)*s3.colw)*DPR;
+          py = (s3._vt + s3.off[c2] - h)*DPR;
+          if (prevx === null){ cx.moveTo(px, py); }
+          else { mx = (prevx+px)/2; my = (prevy+py)/2; cx.quadraticCurveTo(prevx, prevy, mx, my); }
+          prevx = px; prevy = py;
+        }
+        cx.lineTo(prevx, prevy);
+        for (c2 = s3.cols-1; c2 >= 0; c2--){
+          px = (s3.left+(c2+0.5)*s3.colw)*DPR;
+          py = (s3._vt + s3.off[c2] + 1.2)*DPR;
+          cx.lineTo(px, py);
+        }
+        cx.closePath(); cx.fill();
+      }
+      cx.globalAlpha = 1;
+      requestAnimationFrame(tick);
+    }
+    addEventListener("resize", size);
+    var reO = ("ResizeObserver" in window) ? new ResizeObserver(function(){ measure(); }) : null;
+    if (reO) reO.observe(document.body);
+    setTimeout(measure, 1200); setTimeout(measure, 2600);
+    addEventListener("load", function(){ setTimeout(measure, 300); });
+    if (document.fonts && document.fonts.ready){ document.fonts.ready.then(function(){ measure(); }); }
+    document.addEventListener("visibilitychange", function(){
+      if (document.hidden){ running = false; }
+      else if (!running){ running = true; last = 0; requestAnimationFrame(tick); }
+    });
+    size(); requestAnimationFrame(tick);
+  } catch(e){}
 }
 })();

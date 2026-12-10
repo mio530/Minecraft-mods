@@ -96,7 +96,9 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   linear-gradient(90deg,var(--bg) 0%,rgba(8,7,20,.88) 30%,rgba(8,7,20,.35) 62%,rgba(8,7,20,.15) 100%),
   linear-gradient(0deg,var(--bg) 0%,transparent 28%),
   radial-gradient(60% 60% at 70% 55%,rgba(139,92,246,.22),transparent 70%)}
-#snow{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+#snow{position:fixed;inset:0;z-index:60;pointer-events:none}
+@media (prefers-reduced-motion:reduce){#snow{display:none}}
+body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:170px;z-index:-1;pointer-events:none;background:linear-gradient(to top,rgba(205,223,255,.10),rgba(205,223,255,0))}
 @keyframes heroZoom{from{transform:scale(1.18);opacity:0}}
 .hero-in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:center;gap:40px;position:relative;z-index:2}
 .pill{display:inline-flex;align-items:center;gap:10px;padding:7px 14px 7px 10px;border-radius:99px;background:rgba(255,255,255,.06);border:1px solid var(--line2);font-size:14px;font-weight:600;color:var(--mute);backdrop-filter:blur(8px);animation:up .8s var(--ease) both}
