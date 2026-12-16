@@ -60,3 +60,13 @@ nginx equivalent:
 
 ## Deploy
 Not deployed. When approved: upload the contents of `dist/` (including the `.htaccess` files) to the web root, keep the `/x/*` backend and `staff.json`, and add the 404 rule if the server is not Apache.
+
+## Old URLs (before the one-page rebuild)
+`build.py` writes small forwarding pages for the old sub-pages (`/de/karten/`, `/en/faq/`, … see `OLD_URLS`),
+so links Google still has don't end in 404. Better on nginx: real 301s (put inside the server block):
+
+    location ~ ^/de/(karten|rezepte|funktionen|mod|performance|beitreten|galerie|raenge|team|faq)/?$ { return 301 /de/; }
+    location ~ ^/en/(cards|recipes|features|mod|performance|join|gallery|ranks|team|faq)/?$ { return 301 /en/; }
+    location ~ ^/(de|en)/discord/?$ { return 301 https://discord.gg/XtWcbjguGM; }
+    location = /de/datenschutz/ { return 301 /de/privacy.html; }
+    location = /en/privacy/ { return 301 /en/privacy.html; }

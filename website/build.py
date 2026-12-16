@@ -120,6 +120,15 @@ def jsonld(t, lang):
     return json.dumps({"@context": "https://schema.org", "@graph": g}, ensure_ascii=False).replace("</", "<\\/")
 
 
+_DC = "https://discord.gg/XtWcbjguGM"
+OLD_URLS = [("de", p, t) for p, t in [("karten", "#cards"), ("rezepte", "#crafting"), ("funktionen", "#features"),
+            ("mod", "#mod"), ("performance", "#performance"), ("beitreten", "#join"), ("galerie", "#gallery"),
+            ("raenge", "#ranks"), ("team", "#staff"), ("faq", "#faq"), ("discord", _DC), ("datenschutz", "privacy.html")]] + \
+           [("en", p, t) for p, t in [("cards", "#cards"), ("recipes", "#crafting"), ("features", "#features"),
+            ("mod", "#mod"), ("performance", "#performance"), ("join", "#join"), ("gallery", "#gallery"),
+            ("ranks", "#ranks"), ("team", "#staff"), ("faq", "#faq"), ("discord", _DC), ("privacy", "privacy.html")]]
+
+
 def redirect(page):
     alts = "".join(f'<link rel="alternate" hreflang="{l}" href="https://ryzesmp.org/{l}/{page}">' for l in LANGS)
     return f"""<!doctype html>
@@ -185,6 +194,19 @@ def main():
         if re.findall(r"\{\{[^}]*\}\}", html):
             sys.exit(f"unresolved in {lang}/404.html")
         (out / "404.html").write_text(html, "utf-8")
+
+    # old sub-page URLs (before the one-page rebuild) that search engines still have: forward to the section
+    for lang, path, target in OLD_URLS:
+        d = DIST / lang / path
+        d.mkdir(parents=True, exist_ok=True)
+        url = target if target.startswith("http") else f"https://ryzesmp.org/{lang}/{target}"
+        canon = target.split("#")[0] if not target.startswith("http") else ""
+        (d / "index.html").write_text(
+            f'<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><title>RyzeSMP</title>'
+            f'<link rel="canonical" href="https://ryzesmp.org/{lang}/{canon}">'
+            f'<meta http-equiv="refresh" content="0;url={url}">'
+            f'<script>location.replace("{url}")</script></head>'
+            f'<body><a href="{url}">RyzeSMP</a></body></html>\n', "utf-8")
 
     (DIST / "index.html").write_text(redirect(""), "utf-8")
     (DIST / "datenschutz.html").write_text(redirect("privacy.html"), "utf-8")
