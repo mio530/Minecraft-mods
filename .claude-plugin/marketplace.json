@@ -1,0 +1,5 @@
+{
+  "name": "mio-mods",
+  "owner": { "name": "mio530" },
+  "plugins": [{ "name": "hyperprompt", "source": "./claude-mods/hyperprompt" }]
+}

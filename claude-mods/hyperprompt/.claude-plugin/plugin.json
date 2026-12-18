@@ -1,0 +1,1 @@
+{ "name": "hyperprompt", "version": "1.0.0", "description": "Ein Knopf, der deine Nachricht in einen Hyperprompt verwandelt und an Claude sendet.", "types": "./types/index.d.ts" }
