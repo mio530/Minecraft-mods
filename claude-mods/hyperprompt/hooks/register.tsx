@@ -37,8 +37,10 @@ async function build($: EngineInterface, raw: string): Promise<Out> {
   return text ? { ok: true, text } : { ok: false, why: 'leere Antwort' }
 }
 
-// Kern: Entwurf lesen -> Hyperprompt -> senden oder ins Eingabefeld legen
-async function run($: EngineInterface, send: boolean, consent: string, given?: string): Promise<string | undefined> {
+// Entwurf lesen -> Hyperprompt bauen -> senden.
+// Das Eingabefeld wird erst geleert, wenn das Senden geklappt hat; schlägt es
+// fehl, landet der Hyperprompt im Feld, damit nichts verloren geht.
+async function run($: EngineInterface, consent: string, given?: string): Promise<string | undefined> {
   if ((await read($, phase)) === 'busy') return 'Läuft schon…'
   const raw = (given ?? (await $.prompt.read()).text).trim()
   if (!raw) {
@@ -54,14 +56,15 @@ async function run($: EngineInterface, send: boolean, consent: string, given?: s
       return `Fehler: ${out.why}`
     }
     await update($, lastOriginal, () => raw)
-    if (send) {
-      if (!given) await $.prompt.fill({ text: '', mode: 'replace' })
+    try {
       await $.prompt.submit({ text: out.text, asUser: true, consent })
-      $.ui.toast('⚡ Hyperprompt gesendet')
-    } else {
+    } catch {
       await $.prompt.fill({ text: out.text, mode: 'replace' })
-      $.ui.toast('Hyperprompt im Eingabefeld – prüfen & senden')
+      $.ui.toast('Senden ging nicht – Hyperprompt liegt im Eingabefeld, Enter drücken')
+      return 'Hyperprompt liegt im Eingabefeld.'
     }
+    if (!given) await $.prompt.fill({ text: '', mode: 'replace' })
+    $.ui.toast('⚡ Hyperprompt gesendet')
     return undefined
   } finally {
     await update($, phase, () => 'idle')
@@ -83,7 +86,7 @@ export const register: Register = on => {
   })
 
   on('command.run', { command: 'hyper' }, async ($, e) => {
-    const msg = await run($, true, 'Typed /hyper', e.args.trim() || undefined)
+    const msg = await run($, 'Typed /hyper', e.args.trim() || undefined)
     return { text: msg ?? '⚡ Hyperprompt gesendet.' }
   })
 
@@ -94,33 +97,18 @@ export const register: Register = on => {
     return { text: 'Original wieder im Eingabefeld.' }
   })
 
+  // Ein einziger Icon-Knopf, rechts direkt über dem Eingabefeld.
   on('ui.render', { component: 'AbovePrompt' }, async ($, e, next) => {
     if (e.props.hasSurvey) return next(e)
     const { Box, Button, Text } = $.ui.resolve(e)
     const busy = (await read($, phase)) === 'busy'
-
-    if (busy) {
-      return (
-        <Box gap="sm">
-          <Text dimColor>⚡ Hyperprompt wird erstellt…</Text>
-        </Box>
-      )
-    }
-
     return (
-      <Box gap="sm" justifyContent="flex-end">
-        <Button
-          key="preview"
-          label="👁 Vorschau"
-          variant="secondary"
-          onPress={() => void run($, false, 'Pressed Vorschau')}
-        />
-        <Button
-          key="send"
-          label="⚡ Hyperprompt"
-          variant="primary"
-          onPress={() => void run($, true, 'Pressed Hyperprompt')}
-        />
+      <Box justifyContent="flex-end">
+        {busy ? (
+          <Text dimColor>⚡…</Text>
+        ) : (
+          <Button key="send" label="⚡" plain onPress={() => void run($, 'Pressed Hyperprompt')} />
+        )}
       </Box>
     )
   })
